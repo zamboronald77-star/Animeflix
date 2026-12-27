@@ -7,6 +7,57 @@
 <title>ANIMEFLIX</title>
 <style>
 :root{color-scheme:dark;--bg:#090711;--panel:#171321;--muted:#aaa0b7;--purple:#a56cff;--pink:#ef61b1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;color:white;background:#2a2236;border-radius:11px;padding:10px 14px}button.primary{background:linear-gradient(110deg,#7139ce,#bd3d9d)}header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:#090711ed;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #ffffff12}.logo{font-size:23px;font-weight:950;letter-spacing:1.5px;background:linear-gradient(90deg,#b77cff,#f06ab7);color:transparent;background-clip:text}.nav{display:flex;gap:6px;align-items:center}.nav button{background:transparent;color:#ddd5e7;padding:8px}.wrap{max-width:1400px;margin:auto;padding:24px 5vw 70px}.hero{min-height:330px;border-radius:22px;padding:36px;display:flex;align-items:end;background:radial-gradient(ellipse at 75% 30%,#512b78 0%,#251538 35%,#0b0813 78%);overflow:hidden}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:8px 0}.eyebrow{color:#c79bff;font-weight:800;letter-spacing:2px}.muted{color:var(--muted)}.searchrow{display:flex;gap:10px;margin:26px 0 15px}.searchrow input{flex:1;min-width:0;background:#171321;border:1px solid #342a43;border-radius:12px;padding:13px 15px;color:white}.tabs,.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}.tabs button,.chips button{white-space:nowrap}.tabs button.active,.chips button.active{background:#7139ce}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 0 14px}.sectionhead h2{margin:0;font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}.tile{min-width:0;cursor:pointer}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;background:#20192a;box-shadow:0 8px 24px #0006;transition:.2s}.tile:hover .poster{transform:translateY(-4px)}.tile h3{font-size:14px;line-height:1.3;margin:8px 0 3px}.tile .muted{font-size:12px}.empty,.error{padding:25px;border:1px solid #32283e;background:#15111f;border-radius:14px;color:#c5bbd1}.loading{padding:28px;color:#c6a5ff}.overlay{position:fixed;inset:0;background:#000c;z-index:10;display:grid;place-items:center;padding:18px}.dialog{width:min(780px,100%);max-height:90vh;overflow:auto;background:#171321;border:1px solid #443452;border-radius:20px;padding:22px}.detail{display:grid;grid-template-columns:180px 1fr;gap:22px}.detail img{width:100%;border-radius:12px}.close{float:right}.profilelist{display:flex;gap:12px;flex-wrap:wrap}.profile{width:105px;text-align:center;background:transparent}.profile span{display:grid;place-items:center;width:76px;height:76px;margin:auto auto 8px;border-radius:15px;background:linear-gradient(135deg,#6732a6,#d64d9d);font-size:30px;font-weight:900}.intro{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,#160d25 0%,#080610 58%,#030207 100%);z-index:20;display:grid;place-items:center;overflow:hidden;pointer-events:none;animation:introFade 5.2s ease forwards}.intro:before,.intro:after{content:"";position:absolute;left:-30%;width:160%;height:2px;top:50%;background:linear-gradient(90deg,transparent,#9b52ff,#ff65c4,#fff,#a04cff,transparent);filter:blur(3px);opacity:0;transform:scaleX(0);animation:lightSweep 1.15s ease-in-out 2.45s forwards}.intro:after{height:1px;filter:blur(8px);animation-delay:2.6s}.introBrand{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0}.introA{position:absolute;font-size:clamp(150px,43vw,360px);font-weight:1000;line-height:.8;letter-spacing:-.12em;color:transparent;background:linear-gradient(145deg,#fff 5%,#d9b7ff 28%,#8c39ff 58%,#f35cba 85%);background-clip:text;text-shadow:0 0 35px #a34cffaa,0 0 95px #8e36ff88;opacity:0;transform:scale(.35);animation:logoA 2.55s cubic-bezier(.16,.78,.2,1) forwards;filter:drop-shadow(0 0 25px #9a4cff)}.introName{position:relative;z-index:2;font-size:clamp(27px,7vw,65px);font-weight:950;letter-spacing:clamp(1px,.5vw,5px);background:linear-gradient(90deg,#fff 0%,#d9baff 25%,#bd75ff 58%,#ff7acb 100%);color:transparent;background-clip:text;max-width:0;opacity:0;overflow:hidden;transform:scale(.96);text-shadow:0 0 30px #bb68ff66;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) 2.95s forwards}@keyframes logoA{0%{opacity:0;transform:scale(.35);filter:blur(12px) drop-shadow(0 0 0 #9a4cff)}18%{opacity:1;transform:scale(1.05);filter:blur(0) drop-shadow(0 0 35px #9a4cff)}58%{opacity:1;transform:scale(1.25);filter:blur(1px) drop-shadow(0 0 55px #c34cff)}78%{opacity:0;transform:scale(2.4);filter:blur(12px)}100%{opacity:0}}@keyframes lightSweep{0%{opacity:0;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.3)}}@keyframes nameReveal{0%{max-width:0;opacity:0;transform:translateX(-18px) scale(.96)}100%{max-width:650px;opacity:1;transform:translateX(0) scale(1);padding-left:12px}}@keyframes introFade{0%,88%{opacity:1}100%{opacity:0;visibility:hidden}}footer{text-align:center;color:#81788d;padding:35px 10px;font-size:12px}.notice{font-size:13px;color:#b9aec7;border-top:1px solid #ffffff18;margin-top:18px;padding-top:12px}@media(max-width:600px){header{padding:0 12px}.wrap{padding:16px 16px 50px}.hero{min-height:260px;padding:22px}.detail{grid-template-columns:110px 1fr;gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nav button{font-size:12px;padding:7px}.logo{font-size:19px}}
+
+/* ANIMEFLIX visual polish */
+:root{--line:rgba(255,255,255,.085);--glass:rgba(20,15,29,.82)}
+html{scroll-behavior:smooth}
+body{letter-spacing:.08px;background:radial-gradient(ellipse at 82% -10%,rgba(107,48,154,.16),transparent 38%),var(--bg)}
+header{border-bottom:1px solid var(--line);background:rgba(8,6,16,.78);box-shadow:0 8px 30px #0002}
+.logo{letter-spacing:2px;text-shadow:0 0 24px #a56cff55}
+.nav button{transition:background .22s,color .22s,transform .22s}
+.nav button:hover{background:#ffffff10;color:#fff;transform:translateY(-1px)}
+.wrap{padding-top:30px}
+.hero{position:relative;isolation:isolate;min-height:350px;border:1px solid rgba(213,166,255,.14);box-shadow:0 22px 65px #0005,inset 0 1px #ffffff12;background:radial-gradient(ellipse at 78% 25%,#63318b 0%,#302044 31%,#130e1d 68%,#0b0813 100%);animation:heroEnter .85s cubic-bezier(.2,.8,.2,1) both}
+.hero:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:5%;top:-36%;border-radius:50%;border:1px solid #d5a5ff22;box-shadow:0 0 0 28px #d5a5ff08,0 0 0 58px #d5a5ff05;animation:orbitGlow 8s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff08 52%,transparent 68%);transform:translateX(-100%);animation:heroShimmer 8s ease-in-out 1.2s infinite}
+.hero>div{max-width:620px;animation:copyEnter .9s .12s both}
+.hero h1{letter-spacing:-1.8px;font-weight:850}
+.eyebrow{font-size:11px;letter-spacing:2.6px}
+button{transition:transform .2s ease,filter .2s ease,background .2s ease,box-shadow .2s ease}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid #c69aff;outline-offset:3px}
+button.primary{box-shadow:0 7px 22px #8e42d944}
+.searchrow{margin:28px 0 16px}
+.searchrow input{border-color:var(--line);background:rgba(23,19,33,.88);transition:border-color .2s,box-shadow .2s}
+.searchrow input:focus{outline:none;border-color:#a56cff;box-shadow:0 0 0 3px #a56cff22}
+.tabs,.chips{gap:9px;padding-bottom:15px}
+.tabs button,.chips button{border:1px solid transparent;transition:all .2s}
+.tabs button:not(.active),.chips button:not(.active){background:#ffffff08;color:#c9c0d2}
+.tabs button:not(.active):hover,.chips button:not(.active):hover{background:#ffffff12;border-color:#ffffff18;color:#fff}
+.sectionhead{margin:26px 0 16px}
+.sectionhead h2{font-size:21px;letter-spacing:-.4px}
+.grid{gap:20px}
+.tile{border-radius:14px;animation:tileEnter .55s both;animation-delay:calc(min(var(--i,0),12)*35ms)}
+.tile:nth-child(1){--i:0}.tile:nth-child(2){--i:1}.tile:nth-child(3){--i:2}.tile:nth-child(4){--i:3}.tile:nth-child(5){--i:4}.tile:nth-child(6){--i:5}.tile:nth-child(7){--i:6}.tile:nth-child(8){--i:7}.tile:nth-child(9){--i:8}.tile:nth-child(10){--i:9}.tile:nth-child(11){--i:10}.tile:nth-child(12){--i:11}
+.poster{border:1px solid #ffffff0d;box-shadow:0 10px 28px #0005;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.tile:hover .poster{transform:translateY(-6px) scale(1.018);box-shadow:0 18px 36px #0008,0 0 0 1px #b77cff66;border-color:#b77cff55}
+.tile h3{font-weight:700;letter-spacing:-.15px;transition:color .2s}
+.tile:hover h3{color:#d7baff}
+.muted{color:#aaa0b7}
+.dialog{border:1px solid #ffffff18;box-shadow:0 28px 90px #000b;animation:dialogEnter .28s cubic-bezier(.2,.8,.2,1) both}
+.overlay{backdrop-filter:blur(8px);animation:overlayEnter .2s ease both}
+.poster,.tile{will-change:transform}
+@keyframes heroEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes copyEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tileEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dialogEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes overlayEnter{from{opacity:0}to{opacity:1}}
+@keyframes orbitGlow{from{transform:scale(.94);opacity:.5}to{transform:scale(1.06);opacity:1}}
+@keyframes heroShimmer{0%,55%{transform:translateX(-100%)}78%,100%{transform:translateX(100%)}}
+@media(max-width:600px){.wrap{padding-top:18px}.hero{min-height:270px;border-radius:18px}.hero:before{width:220px;height:220px;right:-12%;top:-8%}.hero h1{letter-spacing:-1.1px}.grid{gap:15px}.sectionhead{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvencek</button><button id="profileBtn">Profil</button></nav></header>
