@@ -179,6 +179,62 @@ button.purple,#favToggle{background:#e50914;color:#fff}
  .detail>div{padding-top:80px}
 }
 @media(prefers-reduced-motion:reduce){.detail>img{transform:none}}
+
+/* ANIMEFLIX premium streaming home refresh */
+:root{--bg:#08090b;--panel:#15171b;--muted:#a6a9b0;--purple:#e50914;--pink:#ff3545;--line:#ffffff18}
+body{background:#08090b;color:#f7f7f7}
+body:before{background:radial-gradient(ellipse at 75% -8%,#34383f35,transparent 38%),linear-gradient(180deg,#08090b,#0b0c0f 60%,#08090b)}
+header{height:74px;padding:0 clamp(18px,4.2vw,72px);gap:38px;background:linear-gradient(180deg,#08090bf5,#08090be8);border-bottom:1px solid #ffffff10;box-shadow:0 8px 30px #0005}
+.logo{font-size:27px;font-weight:1000;letter-spacing:2px;color:#f4f4f4;text-shadow:0 2px 14px #000}
+.logo:after{width:5px;height:23px;background:#e50914;margin-left:4px}
+.nav{gap:17px}
+.nav button{font-size:13px;font-weight:650;color:#d0d1d4;transition:color .2s,transform .2s}
+.nav button:hover{color:#fff;transform:translateY(-1px)}
+.wrap{max-width:1800px;padding-bottom:80px}
+.hero{min-height:clamp(490px,62vw,680px);padding:clamp(38px,6vw,86px) clamp(22px,5vw,84px) 76px;margin:0;align-items:flex-end}
+.hero:before{background:linear-gradient(90deg,#08090bf5 0%,#08090bdc 28%,#08090b65 58%,#08090b20 100%),linear-gradient(0deg,#08090b 0%,#08090b55 22%,transparent 62%),var(--hero-image,linear-gradient(120deg,#24272c,#111316));background-size:cover;background-position:center 25%;animation:heroZoom 24s ease-in-out infinite alternate}
+.hero:after{background:linear-gradient(0deg,#08090b 0%,transparent 28%)}
+.hero>div{max-width:650px}
+.hero .eyebrow{font-size:12px;letter-spacing:2.4px;color:#ff5964}
+.hero h1{font-size:clamp(44px,6.6vw,82px);max-width:680px;letter-spacing:-2.7px;line-height:.98;margin:16px 0}
+.hero p{font-size:clamp(14px,1.3vw,17px);max-width:570px;color:#e0e1e4;line-height:1.65}
+.hero-actions{gap:13px;margin-top:27px}
+.hero-actions button{min-height:48px;padding:13px 23px;border-radius:5px;font-weight:800}
+.hero-actions button.primary{background:#f5f5f5!important;color:#101114!important}
+.hero-actions button:not(.primary){background:#ffffff24;border:1px solid #ffffff25;backdrop-filter:blur(8px)}
+.searchrow{margin:22px clamp(18px,4.5vw,72px) 16px}
+.searchrow input{height:48px;background:#17191d;border:1px solid #ffffff1b;border-radius:5px;padding:0 17px;font-size:14px}
+.searchrow input:focus{outline:2px solid #e50914;outline-offset:1px}
+.searchrow button{min-width:110px;border-radius:5px;background:#e50914!important;color:#fff!important;font-weight:800}
+.tabs,.chips{padding-left:clamp(18px,4.5vw,72px);padding-right:clamp(18px,4.5vw,72px);gap:9px}
+.tabs{padding-top:10px;padding-bottom:12px}
+.tabs button,.chips button{border-radius:4px;background:#191b20;border:1px solid #ffffff12;color:#d6d7da;padding:9px 14px;font-weight:650}
+.tabs button.active,.chips button.active{background:#e50914;border-color:#e50914;color:white;box-shadow:0 5px 18px #e5091428}
+.shelf{margin:25px 0 39px}
+.sectionhead{margin:0 clamp(18px,4.5vw,72px) 13px}
+.sectionhead h2{font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-.4px}
+.sectionhead .muted{font-size:11px;color:#858990}
+.rail{gap:15px;padding:5px clamp(18px,4.5vw,72px) 19px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:0 0 clamp(145px,14.4vw,210px);transition:transform .28s ease,filter .28s ease}
+.poster{aspect-ratio:2/3;border-radius:5px;box-shadow:0 9px 25px #0009;transition:transform .3s ease,filter .3s ease,box-shadow .3s ease}
+.tile:hover{transform:translateY(-7px) scale(1.025);z-index:2}
+.tile:hover .poster{transform:scale(1.015);filter:brightness(1.1);box-shadow:0 18px 38px #000e,0 0 0 1px #ffffff38}
+.tile h3{font-size:13px;margin:9px 1px 3px;color:#f0f0f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .muted{color:#9a9da4;font-size:11px}
+.rank{bottom:34px;font-size:76px;color:#08090b;text-shadow:2px 2px #eee,-2px -2px #eee,2px -2px #eee,-2px 2px #eee}
+.loading,.empty,.error{margin:18px clamp(18px,4.5vw,72px);padding:20px;background:#15171b;border:1px solid #ffffff15;border-radius:6px}
+#catalogMore{background:#24272c;border:1px solid #ffffff24;border-radius:5px;padding:13px 25px;font-weight:750}
+#catalogMore:hover{background:#e50914}
+footer{border-top:1px solid #ffffff10;background:#08090b;color:#777b83;padding:35px 10px}
+@media(min-width:1200px){.hero{min-height:650px}.tile{flex-basis:205px}}
+@media(max-width:650px){
+ header{height:60px;padding:0 14px;gap:12px}.logo{font-size:20px;letter-spacing:1.2px}.logo:after{height:18px}.nav{gap:2px}.nav button{font-size:11px;padding:7px 6px}
+ .hero{min-height:470px;padding:30px 19px 54px}.hero h1{font-size:44px;letter-spacing:-1.5px}.hero p{font-size:13px;max-width:94%}.hero-actions button{min-height:43px;padding:10px 14px;font-size:12px}
+ .searchrow{margin:15px 14px 12px}.searchrow button{min-width:84px;padding:9px 12px}
+ .tabs,.chips{padding-left:14px;padding-right:14px}.sectionhead{margin-left:14px;margin-right:14px}.rail{padding-left:14px;padding-right:14px;gap:11px}.tile{flex-basis:137px}
+}
+
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
