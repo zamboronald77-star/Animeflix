@@ -562,12 +562,11 @@ body.tv-mode .modal .detail{font-size:1.08em}
  mark();
  new MutationObserver(mark).observe(document.body,{subtree:true,childList:true});
  document.addEventListener('keydown',e=>{
-   if(e.key==='GoBack'||e.key==='XF86Back'||e.keyCode=== BrowserBackCode) {
+   if(e.key==='GoBack'||e.key==='XF86Back'||e.keyCode===461||e.keyCode===10009) {
      const close=document.querySelector('#modal .close, #officialPlayer .af-player-close');
      if(close){e.preventDefault();close.click();}
    }
  },true);
- const BrowserBackCode= e=>e===BrowserBackCode; // safe fallback placeholder
 })();
 </script>
 \n</body></html>
