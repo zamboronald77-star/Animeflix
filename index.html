@@ -133,6 +133,52 @@ button.purple,#favToggle{background:#e50914;color:#fff}
  .notice{margin:0 14px 24px}
 }
 
+
+/* Responsive cinematic artwork and readable Hungarian descriptions */
+.detail{min-height:clamp(390px,58vh,680px);padding:clamp(24px,5.5vw,76px);background:#090a0c;isolation:isolate}
+.detail>img{object-fit:cover;object-position:center 24%;filter:saturate(.82) brightness(.72);transform:scale(1.005)}
+.detail:after{background:linear-gradient(90deg,#090a0cf5 0%,#090a0cdb 34%,#090a0c75 67%,#090a0c25 100%),linear-gradient(0deg,#090a0c 0%,transparent 72%)}
+.detail>div{max-width:min(660px,68%);padding-top:clamp(90px,18vh,180px)}
+.detail h2{font-size:clamp(34px,4.6vw,64px);max-width:15ch;text-wrap:balance}
+.detail p:nth-of-type(2){display:block;max-width:62ch;max-height:7.8em;overflow:auto;padding-right:8px;line-height:1.72;overscroll-behavior:contain}
+.detail .desc-expand{display:inline-flex;margin:2px 0 8px;padding:7px 11px;background:#ffffff16;border:1px solid #ffffff25;border-radius:5px;color:#fff;font-size:12px}
+.detail .desc-expand:hover{background:#ffffff28}
+.detail .desc-source{font-size:10px;color:#aeb0b5;margin-top:5px}
+.episodecopy p{max-height:6.5em;overflow:auto;padding-right:5px;overscroll-behavior:contain}
+.episodecopy .translation-note{font-size:10px;color:#858990;margin-top:5px}
+@media(min-width:1200px){
+ .dialog{width:min(1500px,100%);margin:auto}
+ .detail{min-height:min(68vh,760px)}
+ .detail>div{max-width:680px}
+ .episodebox{padding-left:clamp(50px,8vw,130px);padding-right:clamp(50px,8vw,130px)}
+ .episodecard{grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:30px;padding:22px 18px}
+ .episodecopy h4{font-size:20px}.episodecopy p{font-size:14px;max-width:900px}
+}
+@media(min-width:1900px){
+ .dialog{width:min(1700px,100%)}
+ .detail{min-height:720px}
+ .detail h2{font-size:72px}
+ .detail p{font-size:16px}
+}
+@media(max-width:650px){
+ .detail{min-height:590px;padding:22px 18px 30px;align-items:flex-end}
+ .detail>img{object-position:center 18%;filter:saturate(.78) brightness(.62)}
+ .detail:after{background:linear-gradient(0deg,#090a0c 0%,#090a0c 13%,#090a0cdb 43%,#090a0c35 100%)}
+ .detail>div{max-width:100%;padding-top:210px}
+ .detail h2{font-size:clamp(30px,9vw,40px);max-width:100%;line-height:1.08}
+ .detail p:nth-of-type(2){max-height:8.6em;font-size:12px;line-height:1.65}
+ .episodecard{grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:12px;padding:15px 3px}
+ .episodecard img{aspect-ratio:16/10;object-fit:cover}
+ .episodecopy p{max-height:7.2em;font-size:11px;line-height:1.55}
+ .episodecopy h4{font-size:13px;line-height:1.35}
+ .episodeactions{gap:7px;margin-top:8px}
+ .episode-play{padding:8px 10px;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .detail{min-height:460px}
+ .detail>div{padding-top:80px}
+}
+@media(prefers-reduced-motion:reduce){.detail>img{transform:none}}
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
@@ -188,10 +234,23 @@ function attachSubtitle(file,video){
   }catch(e){reject(e)}};reader.readAsText(file,'UTF-8');
  });
 }
+async function translateHu(value){
+ const plain=String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+ if(!plain)return '';
+ if(/[áéíóöőúüű]/i.test(plain))return plain;
+ try{
+  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(plain.slice(0,450))+'&langpair=en|hu';
+  const res=await fetch(url,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw new Error('translation unavailable');
+  const data=await res.json(),translated=data.responseData?.translatedText;
+  if(data.responseStatus===200&&translated&&translated.toLowerCase()!==plain.toLowerCase())return translated.replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+ }catch(e){}
+ return plain;
+}
 async function detail(id){
  try{
   let d=await query('query($id:Int){Media(id:$id,type:ANIME){'+fields+' startDate{year} studios(isMain:true){nodes{name}} trailer{site id} relations{edges{relationType(version:2) node{id idMal format title{english romaji}}}}}}',{id});
-  let a=d.Media,desc=(a.description||'Ehhez az animéhez még nincs magyar leírás.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim();
+  let a=d.Media,rawDesc=(a.description||'Ehhez az animéhez még nincs leírás.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim(),desc=await translateHu(rawDesc);
   const titleOf=x=>x?.title?.english||x?.title?.romaji||'Anime évad';
   const related=a.relations?.edges||[];
   const prequels=related.filter(e=>e.relationType==='PREQUEL'&&e.node?.format==='TV'&&e.node?.idMal).map(e=>({idMal:e.node.idMal,title:titleOf(e.node)}));
@@ -199,7 +258,7 @@ async function detail(id){
   const seasonItems=[...prequels,{idMal:a.idMal,title:a.title.english||a.title.romaji||'Anime'} ,...sequels].filter((x,i,arr)=>x.idMal&&arr.findIndex(y=>y.idMal===x.idMal)===i).map((x,i)=>({...x,label:(i+1)+'. évad'}));
   $('#modal').innerHTML='<div class="overlay"><div class="dialog"><button class="close" id="close">✕</button><div class="detail" data-anime-id="'+id+'"><img src="'+esc(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large||'')+'" alt=""><div><div class="eyebrow">'+esc(formatHu[a.format]||'Anime')+' · '+(a.seasonYear||'')+'</div><h2>'+esc(a.title.english||a.title.romaji)+'</h2><p class="muted">★ '+(a.averageScore?(a.averageScore/10).toFixed(1)+'/10':'—')+' · '+(a.episodes||'?')+' epizód · '+esc(statusHu[a.status]||'')+'</p><p>'+esc(desc)+'</p><p class="muted">'+esc((a.genres||[]).join(' · '))+'</p><button class="primary" id="favToggle">'+(favorites.includes(id)?'♥ Kedvencekből törlés':'♡ Kedvencekhez adás')+'</button>'+(a.trailer?.site==='youtube'?'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(a.trailer.id)+'"><button>Előzetes megtekintése</button></a></p>':'')+'</div></div><section class="episodebox"><h3>Évadok és részek</h3><label for="seasonSelect" class="muted">Válassz évadot</label><select id="seasonSelect">'+(seasonItems.length?seasonItems.map((x,i)=>'<option value="'+i+'">'+esc(x.label+' – '+x.title)+'</option>').join(''):'<option value="">Nincs elérhető évadadat</option>')+'</select><div id="episodeStatus" class="loading">Részek betöltése…</div><div id="episodeList" class="episodegrid"></div><button id="moreEpisodes" class="primary" style="display:none;margin-top:14px">További részek</button></section><div id="officialPlayer" class="af-player" style="display:none"></div><div class="notice">A részek címe, képe és leírása a Tenrai / MyAnimeList nyilvános adatbázisából érkezik. A videólejátszás külön, engedélyezett videóforrást igényel.</div></div></div>';
   $('#close').onclick=()=>$('#modal').innerHTML='';$('#modal').onclick=e=>{if(e.target.classList.contains('overlay'))$('#modal').innerHTML=''};
-  $('#favToggle').onclick=()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('af-favs',JSON.stringify(favorites));detail(id)};
+  const descNode=$('.detail p:nth-of-type(2)');if(descNode&&descNode.textContent.length>420){const expand=document.createElement('button');expand.type='button';expand.className='desc-expand';expand.textContent='Teljes leírás';expand.onclick=()=>{const open=descNode.dataset.expanded==='1';descNode.dataset.expanded=open?'0':'1';descNode.style.maxHeight=open?'7.8em':'none';expand.textContent=open?'Teljes leírás':'Rövidebb leírás'};descNode.insertAdjacentElement('afterend',expand)}\n  $('#favToggle').onclick=()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('af-favs',JSON.stringify(favorites));detail(id)};
   const seasonSelect=$('#seasonSelect');let currentPage=1,currentMalId=a.idMal||null;if(seasonItems.length){seasonSelect.value=String(Math.max(0,prequels.length));currentMalId=seasonItems[Math.max(0,prequels.length)]?.idMal||a.idMal||null}
   async function getEpisodePage(page,append=false){
    const status=$('#episodeStatus'),list=$('#episodeList'),more=$('#moreEpisodes');
@@ -215,7 +274,7 @@ async function detail(id){
     const officialSeries=[{match:['god mars','六神合体ゴッドマーズ'],playlist:'PLj2Ugc-vxcWGDWFMIlD5i-gz3u2s4tMa-',name:'GOD MARS',source:'Anime! on TMS hivatalos YouTube-csatorna'},{match:['we rent tsukumogami','つくもがみ貸します'],playlist:'PLj2Ugc-vxcWHnPJDXLZMmBqVm37XnI06x',name:'We Rent Tsukumogami',source:'Anime! on TMS hivatalos YouTube-csatorna'},{match:['the gutsy frog','ど根性ガエル'],playlist:'PLj2Ugc-vxcWG_zTnv_Bzlo_T9tG2xDmzD',name:'The Gutsy Frog',source:'Anime! on TMS hivatalos YouTube-csatorna'}];
     const animeNames=[a.title.english,a.title.romaji,a.title.native].filter(Boolean).map(x=>x.toLowerCase());
     const official=officialSeries.find(x=>x.match.some(m=>animeNames.some(n=>n===m||n.includes(m))));
-    list.insertAdjacentHTML('beforeend',episodes.map(ep=>'<article class="episodecard"><img loading="lazy" src="'+esc(ep.images?.jpg?.image_url||fallback)+'" alt="'+esc(ep.title||(''+ep.mal_id+'. rész'))+'"><div class="episodecopy"><div class="eyebrow">'+ep.mal_id+'. RÉSZ'+(ep.duration?' · '+Math.round(ep.duration/60)+' PERC':'')+'</div><h4>'+esc(ep.title||(''+ep.mal_id+'. rész'))+'</h4><p>'+esc(ep.synopsis||'Ehhez a részhez még nincs külön leírás.')+'</p><div class="episodeactions"><button type="button" class="primary episode-play" data-play-episode="'+ep.mal_id+'">▶ Lejátszás</button> <a target="_blank" rel="noopener" href="'+justwatch+'">Elérhetőség keresése ↗</a></div>'+(ep.aired?'<span class="muted">'+esc(ep.aired.slice(0,10))+'</span>':'')+'</div></article>').join(''));
+    const translatedEpisodes=await Promise.all(episodes.map(async ep=>({...ep,title:await translateHu(ep.title||''),synopsis:await translateHu(ep.synopsis||'')})));\n    list.insertAdjacentHTML('beforeend',translatedEpisodes.map(ep=>'<article class="episodecard"><img loading="lazy" src="'+esc(ep.images?.jpg?.image_url||fallback)+'" alt="'+esc(ep.title||(''+ep.mal_id+'. rész'))+'"><div class="episodecopy"><div class="eyebrow">'+ep.mal_id+'. RÉSZ'+(ep.duration?' · '+Math.round(ep.duration/60)+' PERC':'')+'</div><h4>'+esc(ep.title||(''+ep.mal_id+'. rész'))+'</h4><p>'+esc(ep.synopsis||'Ehhez a részhez még nincs külön leírás.')+'</p><div class="episodeactions"><button type="button" class="primary episode-play" data-play-episode="'+ep.mal_id+'">▶ Lejátszás</button> <a target="_blank" rel="noopener" href="'+justwatch+'">Elérhetőség keresése ↗</a></div>'+(ep.aired?'<span class="muted">'+esc(ep.aired.slice(0,10))+'</span>':'')+'</div></article>').join(''));
     list.querySelectorAll('[data-play-episode]').forEach(btn=>btn.onclick=()=>{
       const episodeNo=btn.dataset.playEpisode;
       const player=$('#officialPlayer');
