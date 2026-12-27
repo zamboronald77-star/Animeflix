@@ -5,151 +5,15 @@
 <meta name="theme-color" content="#090711"><meta name="description" content="ANIMEFLIX – anime felfedező magyarul.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>ANIMEFLIX</title>
-<style>
-:root{color-scheme:dark;--bg:#090711;--panel:#171321;--muted:#aaa0b7;--purple:#a56cff;--pink:#ef61b1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;color:white;background:#2a2236;border-radius:11px;padding:10px 14px}button.primary{background:linear-gradient(110deg,#7139ce,#bd3d9d)}header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:sticky;top:0;background:#090711ed;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #ffffff12}.logo{font-size:23px;font-weight:950;letter-spacing:1.5px;background:linear-gradient(90deg,#b77cff,#f06ab7);color:transparent;background-clip:text}.nav{display:flex;gap:6px;align-items:center}.nav button{background:transparent;color:#ddd5e7;padding:8px}.wrap{max-width:1400px;margin:auto;padding:24px 5vw 70px}.hero{min-height:330px;border-radius:22px;padding:36px;display:flex;align-items:end;background:radial-gradient(ellipse at 75% 30%,#512b78 0%,#251538 35%,#0b0813 78%);overflow:hidden}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:8px 0}.eyebrow{color:#c79bff;font-weight:800;letter-spacing:2px}.muted{color:var(--muted)}.searchrow{display:flex;gap:10px;margin:26px 0 15px}.searchrow input{flex:1;min-width:0;background:#171321;border:1px solid #342a43;border-radius:12px;padding:13px 15px;color:white}.tabs,.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}.tabs button,.chips button{white-space:nowrap}.tabs button.active,.chips button.active{background:#7139ce}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 0 14px}.sectionhead h2{margin:0;font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}.tile{min-width:0;cursor:pointer}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;background:#20192a;box-shadow:0 8px 24px #0006;transition:.2s}.tile:hover .poster{transform:translateY(-4px)}.tile h3{font-size:14px;line-height:1.3;margin:8px 0 3px}.tile .muted{font-size:12px}.empty,.error{padding:25px;border:1px solid #32283e;background:#15111f;border-radius:14px;color:#c5bbd1}.loading{padding:28px;color:#c6a5ff}.overlay{position:fixed;inset:0;background:#000c;z-index:10;display:grid;place-items:center;padding:18px}.dialog{width:min(780px,100%);max-height:90vh;overflow:auto;background:#171321;border:1px solid #443452;border-radius:20px;padding:22px}.detail{display:grid;grid-template-columns:180px 1fr;gap:22px}.detail img{width:100%;border-radius:12px}.close{float:right}.profilelist{display:flex;gap:12px;flex-wrap:wrap}.profile{width:105px;text-align:center;background:transparent}.profile span{display:grid;place-items:center;width:76px;height:76px;margin:auto auto 8px;border-radius:15px;background:linear-gradient(135deg,#6732a6,#d64d9d);font-size:30px;font-weight:900}.intro{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,#160d25 0%,#080610 58%,#030207 100%);z-index:20;display:grid;place-items:center;overflow:hidden;pointer-events:none;animation:introFade 5.2s ease forwards}.intro:before,.intro:after{content:"";position:absolute;left:-30%;width:160%;height:2px;top:50%;background:linear-gradient(90deg,transparent,#9b52ff,#ff65c4,#fff,#a04cff,transparent);filter:blur(3px);opacity:0;transform:scaleX(0);animation:lightSweep 1.15s ease-in-out 2.45s forwards}.intro:after{height:1px;filter:blur(8px);animation-delay:2.6s}.introBrand{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0}.introA{position:absolute;font-size:clamp(150px,43vw,360px);font-weight:1000;line-height:.8;letter-spacing:-.12em;color:transparent;background:linear-gradient(145deg,#fff 5%,#d9b7ff 28%,#8c39ff 58%,#f35cba 85%);background-clip:text;text-shadow:0 0 35px #a34cffaa,0 0 95px #8e36ff88;opacity:0;transform:scale(.35);animation:logoA 2.55s cubic-bezier(.16,.78,.2,1) forwards;filter:drop-shadow(0 0 25px #9a4cff)}.introName{position:relative;z-index:2;font-size:clamp(27px,7vw,65px);font-weight:950;letter-spacing:clamp(1px,.5vw,5px);background:linear-gradient(90deg,#fff 0%,#d9baff 25%,#bd75ff 58%,#ff7acb 100%);color:transparent;background-clip:text;max-width:0;opacity:0;overflow:hidden;transform:scale(.96);text-shadow:0 0 30px #bb68ff66;animation:nameReveal 1.35s cubic-bezier(.2,.8,.2,1) 2.95s forwards}@keyframes logoA{0%{opacity:0;transform:scale(.35);filter:blur(12px) drop-shadow(0 0 0 #9a4cff)}18%{opacity:1;transform:scale(1.05);filter:blur(0) drop-shadow(0 0 35px #9a4cff)}58%{opacity:1;transform:scale(1.25);filter:blur(1px) drop-shadow(0 0 55px #c34cff)}78%{opacity:0;transform:scale(2.4);filter:blur(12px)}100%{opacity:0}}@keyframes lightSweep{0%{opacity:0;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.3)}}@keyframes nameReveal{0%{max-width:0;opacity:0;transform:translateX(-18px) scale(.96)}100%{max-width:650px;opacity:1;transform:translateX(0) scale(1);padding-left:12px}}@keyframes introFade{0%,88%{opacity:1}100%{opacity:0;visibility:hidden}}footer{text-align:center;color:#81788d;padding:35px 10px;font-size:12px}.notice{font-size:13px;color:#b9aec7;border-top:1px solid #ffffff18;margin-top:18px;padding-top:12px}@media(max-width:600px){header{padding:0 12px}.wrap{padding:16px 16px 50px}.hero{min-height:260px;padding:22px}.detail{grid-template-columns:110px 1fr;gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nav button{font-size:12px;padding:7px}.logo{font-size:19px}}
-
-/* ANIMEFLIX visual polish */
-:root{--line:rgba(255,255,255,.085);--glass:rgba(20,15,29,.82)}
-html{scroll-behavior:smooth}
-body{letter-spacing:.08px;background:radial-gradient(ellipse at 82% -10%,rgba(107,48,154,.16),transparent 38%),var(--bg)}
-header{border-bottom:1px solid var(--line);background:rgba(8,6,16,.78);box-shadow:0 8px 30px #0002}
-.logo{letter-spacing:2px;text-shadow:0 0 24px #a56cff55}
-.nav button{transition:background .22s,color .22s,transform .22s}
-.nav button:hover{background:#ffffff10;color:#fff;transform:translateY(-1px)}
-.wrap{padding-top:30px}
-.hero{position:relative;isolation:isolate;min-height:350px;border:1px solid rgba(213,166,255,.14);box-shadow:0 22px 65px #0005,inset 0 1px #ffffff12;background:radial-gradient(ellipse at 78% 25%,#63318b 0%,#302044 31%,#130e1d 68%,#0b0813 100%);animation:heroEnter .85s cubic-bezier(.2,.8,.2,1) both}
-.hero:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:5%;top:-36%;border-radius:50%;border:1px solid #d5a5ff22;box-shadow:0 0 0 28px #d5a5ff08,0 0 0 58px #d5a5ff05;animation:orbitGlow 8s ease-in-out infinite alternate}
-.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff08 52%,transparent 68%);transform:translateX(-100%);animation:heroShimmer 8s ease-in-out 1.2s infinite}
-.hero>div{max-width:620px;animation:copyEnter .9s .12s both}
-.hero h1{letter-spacing:-1.8px;font-weight:850}
-.eyebrow{font-size:11px;letter-spacing:2.6px}
-button{transition:transform .2s ease,filter .2s ease,background .2s ease,box-shadow .2s ease}
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-button:active{transform:scale(.97)}
-button:focus-visible,input:focus-visible,.tile:focus-visible{outline:2px solid #c69aff;outline-offset:3px}
-button.primary{box-shadow:0 7px 22px #8e42d944}
-.searchrow{margin:28px 0 16px}
-.searchrow input{border-color:var(--line);background:rgba(23,19,33,.88);transition:border-color .2s,box-shadow .2s}
-.searchrow input:focus{outline:none;border-color:#a56cff;box-shadow:0 0 0 3px #a56cff22}
-.tabs,.chips{gap:9px;padding-bottom:15px}
-.tabs button,.chips button{border:1px solid transparent;transition:all .2s}
-.tabs button:not(.active),.chips button:not(.active){background:#ffffff08;color:#c9c0d2}
-.tabs button:not(.active):hover,.chips button:not(.active):hover{background:#ffffff12;border-color:#ffffff18;color:#fff}
-.sectionhead{margin:26px 0 16px}
-.sectionhead h2{font-size:21px;letter-spacing:-.4px}
-.grid{gap:20px}
-.tile{border-radius:14px;animation:tileEnter .55s both;animation-delay:calc(min(var(--i,0),12)*35ms)}
-.tile:nth-child(1){--i:0}.tile:nth-child(2){--i:1}.tile:nth-child(3){--i:2}.tile:nth-child(4){--i:3}.tile:nth-child(5){--i:4}.tile:nth-child(6){--i:5}.tile:nth-child(7){--i:6}.tile:nth-child(8){--i:7}.tile:nth-child(9){--i:8}.tile:nth-child(10){--i:9}.tile:nth-child(11){--i:10}.tile:nth-child(12){--i:11}
-.poster{border:1px solid #ffffff0d;box-shadow:0 10px 28px #0005;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-.tile:hover .poster{transform:translateY(-6px) scale(1.018);box-shadow:0 18px 36px #0008,0 0 0 1px #b77cff66;border-color:#b77cff55}
-.tile h3{font-weight:700;letter-spacing:-.15px;transition:color .2s}
-.tile:hover h3{color:#d7baff}
-.muted{color:#aaa0b7}
-.dialog{border:1px solid #ffffff18;box-shadow:0 28px 90px #000b;animation:dialogEnter .28s cubic-bezier(.2,.8,.2,1) both}
-.overlay{backdrop-filter:blur(8px);animation:overlayEnter .2s ease both}
-.poster,.tile{will-change:transform}
-@keyframes heroEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes copyEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes tileEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes dialogEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes overlayEnter{from{opacity:0}to{opacity:1}}
-@keyframes orbitGlow{from{transform:scale(.94);opacity:.5}to{transform:scale(1.06);opacity:1}}
-@keyframes heroShimmer{0%,55%{transform:translateX(-100%)}78%,100%{transform:translateX(100%)}}
-@media(max-width:600px){.wrap{padding-top:18px}.hero{min-height:270px;border-radius:18px}.hero:before{width:220px;height:220px;right:-12%;top:-8%}.hero h1{letter-spacing:-1.1px}.grid{gap:15px}.sectionhead{margin-top:22px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-
-/* Living motion layer — subtle ambient movement throughout the app */
-body{position:relative;isolation:isolate;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 28%,#7739a51c,transparent 28%),radial-gradient(ellipse at 82% 68%,#d3449910,transparent 30%),radial-gradient(ellipse at 55% 8%,#6243b51a,transparent 25%);filter:blur(28px);animation:ambientDrift 18s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#e6c9ff 99%,transparent),radial-gradient(1px 1px at 74% 32%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 76%,#c18cff 99%,transparent),radial-gradient(1px 1px at 88% 84%,#f3a5dc 99%,transparent);background-size:290px 250px;animation:starDrift 32s linear infinite}
-header{animation:headerDrop .75s cubic-bezier(.2,.8,.2,1) both}
-.logo{position:relative;animation:logoBreath 5s ease-in-out infinite}
-.logo:after{content:"";position:absolute;inset:-5px -9px;border-radius:10px;background:linear-gradient(100deg,transparent,#c99aff22,transparent);transform:translateX(-130%);animation:logoGlint 7s ease-in-out infinite}
-.nav button{position:relative;overflow:hidden}
-.nav button:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#9b5bff,#f16dbb);transform:scaleX(0);transform-origin:left;transition:transform .28s}
-.nav button:hover:after{transform:scaleX(1)}
-.hero{background-size:150% 150%;animation:heroEnter .85s both,heroGradient 14s ease-in-out infinite alternate}
-.hero .eyebrow{animation:eyebrowGlow 3.5s ease-in-out infinite}
-.hero .primary{position:relative;overflow:hidden}
-.hero .primary:after,.watchlinks a:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff45 48%,transparent 70%);transform:translateX(-130%);animation:buttonGlint 5s ease-in-out infinite}
-.searchrow input{transition:transform .25s,border-color .25s,box-shadow .25s}
-.searchrow input:focus{transform:translateY(-2px)}
-.tabs button,.chips button{position:relative;overflow:hidden}
-.tabs button.active,.chips button.active{box-shadow:0 5px 18px #8f45df44;animation:activeTab .35s ease both}
-.grid{perspective:900px}
-.tile{transform-origin:50% 70%;transition:filter .3s}
-.tile:hover{filter:drop-shadow(0 10px 18px #8e43cf22)}
-.poster{animation:posterSettle .8s cubic-bezier(.2,.8,.2,1) both}
-.tile:hover .poster{transform:translateY(-7px) scale(1.025) rotateX(1deg)}
-.tile h3{transition:transform .25s,color .25s}
-.tile:hover h3{transform:translateX(3px)}
-.sectionhead h2{position:relative}
-.sectionhead h2:after{content:"";display:block;width:38px;height:2px;margin-top:7px;border-radius:2px;background:linear-gradient(90deg,#a56cff,#ef61b1);animation:underlineGrow .7s ease both}
-.loading{animation:loadingBreathe 1.5s ease-in-out infinite}
-.loading:before{content:"✦";display:inline-block;margin-right:10px;color:#c28cff;animation:starSpin 2.4s linear infinite}
-.dialog{transform-origin:50% 70%}
-.detail>img{animation:detailPosterIn .65s cubic-bezier(.2,.8,.2,1) both}
-.detail>div{animation:detailTextIn .65s .08s both}
-.watchbox{animation:detailTextIn .55s .18s both}
-.watchlinks a{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.watchlinks a:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0005}
-.profile span{transition:transform .3s,box-shadow .3s;animation:profileFloat 4s ease-in-out infinite}
-.profile:nth-child(2) span{animation-delay:-1.3s}.profile:nth-child(3) span{animation-delay:-2.6s}
-.profile:hover span{transform:translateY(-6px) rotate(-4deg);box-shadow:0 12px 30px #a34cff55}
-footer{animation:footerFade 1.2s ease both}
-@keyframes ambientDrift{0%{transform:translate3d(-2%,0,0) rotate(0)}100%{transform:translate3d(3%,2%,0) rotate(5deg)}}
-@keyframes starDrift{0%{background-position:0 0,0 0,0 0,0 0}100%{background-position:90px -110px,-120px 80px,65px 120px,-80px -60px}}
-@keyframes headerDrop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes logoBreath{0%,100%{filter:drop-shadow(0 0 0 #a56cff00)}50%{filter:drop-shadow(0 0 9px #a56cff55)}}
-@keyframes logoGlint{0%,68%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
-@keyframes heroGradient{0%{background-position:0% 40%}100%{background-position:100% 60%}}
-@keyframes eyebrowGlow{0%,100%{text-shadow:0 0 0 #c79bff00}50%{text-shadow:0 0 16px #c79bff88}}
-@keyframes buttonGlint{0%,70%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
-@keyframes activeTab{from{transform:scale(.94)}to{transform:scale(1)}}
-@keyframes posterSettle{from{opacity:.55;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
-@keyframes loadingBreathe{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes starSpin{to{transform:rotate(360deg)}}
-@keyframes underlineGrow{from{width:0;opacity:0}to{width:38px;opacity:1}}
-@keyframes detailPosterIn{from{opacity:0;transform:translateX(-12px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes detailTextIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes profileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes footerFade{from{opacity:0}to{opacity:1}}
-@media(hover:none){.tile:hover .poster{transform:none}.watchlinks a:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){body:before,body:after,.logo,.logo:after,.hero,.hero .eyebrow,.hero .primary:after,.loading:before,.profile span{animation:none!important}}
-
-
-/* ANIMEFLIX custom episode player */
-.af-player{margin:22px 0;padding:16px;border:1px solid #8e55c866;border-radius:18px;background:linear-gradient(145deg,#21142f,#0b0910 72%);box-shadow:0 18px 55px #0008}
-.af-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.af-player-head h3{margin:5px 0 0;font-size:19px}
-.af-player-close{width:38px;height:38px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0d;color:#fff;font-size:17px}
-.af-player-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 12px 35px #0009}
-.af-player-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.af-player-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;color:#c7b5d8;font-size:11px}
-.af-player-empty{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px;border-radius:12px;background:radial-gradient(ellipse at 50% 20%,#7139ce44,transparent 65%),#08070b}
-.af-play-symbol{display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#6d28d9);box-shadow:0 0 32px #9333ea77;font-size:22px}
-.af-player-empty h4{margin:0 0 8px;font-size:16px}
-.af-player-empty p{max-width:480px;margin:0 0 15px;color:#c7bdcf;font-size:13px;line-height:1.55}
-.af-player-empty a{color:#e9d5ff;font-size:13px;font-weight:700}
-.episode-play{margin-right:7px}
-/* Episode seasons and cards */
-.episodebox{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff18}.episodebox h3{margin:0 0 10px}.episodebox select{display:block;width:100%;max-width:440px;margin:8px 0 16px;padding:12px;background:#211a2c;color:#fff;border:1px solid #554166;border-radius:10px}.episodegrid{display:grid;gap:12px}.episodecard{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px;border:1px solid #ffffff14;background:#100d18;border-radius:13px;overflow:hidden}.episodecard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#251c31}.episodecopy h4{margin:4px 0 6px;font-size:15px}.episodecopy p{margin:0 0 7px;color:#c5bbd1;font-size:13px;line-height:1.45}.episodecopy .eyebrow{font-size:10px}@media(max-width:520px){.episodecard{grid-template-columns:112px 1fr;gap:10px;padding:8px}.episodecopy p{font-size:12px}.episodecopy h4{font-size:14px}}
-
-/* Netflix-style season and episode presentation */
-.episodebox{margin-top:28px;padding-top:24px;border-top:1px solid #ffffff20}.episodebox h3{font-size:23px;letter-spacing:-.5px}.episodebox select{max-width:320px;background:#211a2c;border:1px solid #73548d;box-shadow:0 6px 22px #0003}.episodegrid{gap:0}.episodecard{grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:20px;padding:17px 0;border:0;border-bottom:1px solid #ffffff16;background:transparent;border-radius:0;transition:background .2s,transform .2s}.episodecard:hover{background:linear-gradient(90deg,#ffffff09,transparent);transform:translateX(3px)}.episodecard img{aspect-ratio:16/9;border-radius:9px;box-shadow:0 8px 22px #0005}.episodecopy{align-self:center}.episodecopy h4{font-size:17px;margin:6px 0 8px}.episodecopy p{font-size:13px;color:#c7bdcf;line-height:1.55}.episodeactions{margin-top:12px}.episodeactions a{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #7952a0;border-radius:9px;color:#e4d0ff;text-decoration:none;font-size:12px;font-weight:700;transition:background .2s,border-color .2s}.episodeactions a:hover{background:#7139ce44;border-color:#bd8cff}.notice{line-height:1.55}@media(max-width:600px){.episodecard{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:13px 0}.episodecopy h4{font-size:14px}.episodecopy p{font-size:12px}.episodeactions a{padding:7px 9px;font-size:11px}}
-
-/* Magyar nyelvi finomhangolás */
-.episodecopy .eyebrow{letter-spacing:1.2px}
-</style></head>
+<style>:root{color-scheme:dark;--bg:#09090d;--panel:#17171d;--muted:#a6a6b2;--purple:#8b5cf6;--pink:#ec4899;--line:#ffffff16}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#09090d;color:#fff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 85% 0%,#6d28d922,transparent 35%),linear-gradient(#09090d,#0b0a10)}button,input{font:inherit}button{cursor:pointer;border:0;color:white;background:#292832;border-radius:7px;padding:10px 15px;transition:.2s}button:hover{filter:brightness(1.2)}button.primary{background:#fff;color:#111;font-weight:800}button.purple{background:#7c3aed;color:white}header{height:68px;display:flex;align-items:center;gap:32px;padding:0 4vw;position:sticky;top:0;background:linear-gradient(180deg,#08080bea,#08080bbd);backdrop-filter:blur(18px);z-index:8;border-bottom:1px solid #ffffff0b}.logo{font-size:25px;font-weight:1000;letter-spacing:1.6px;color:#a855f7;text-shadow:0 0 24px #9333ea66}.nav{display:flex;align-items:center;gap:10px;flex:1}.nav button{background:transparent;color:#ddd;padding:8px 10px}.nav button:hover{color:#fff}.wrap{max-width:1600px;margin:auto;padding:0 0 70px}.hero{position:relative;min-height:500px;display:flex;align-items:end;padding:54px 5vw 58px;overflow:hidden;background:#17121f;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#09090df2 0%,#09090dc9 38%,#09090d33 72%,#09090d55 100%),linear-gradient(0deg,#09090d 0%,transparent 55%),var(--hero-image,radial-gradient(ellipse at 75% 35%,#572c80,#17121f 70%));background-size:cover;background-position:center 25%;transform:scale(1.02);animation:heroZoom 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09090d 0%,transparent 34%)}.hero>div{max-width:600px;animation:fadeUp .65s ease both}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-2px;margin:12px 0;font-weight:950;text-shadow:0 3px 22px #0009}.hero p{max-width:560px;color:#e0dce5;font-size:15px;line-height:1.65;text-shadow:0 2px 8px #000}.eyebrow{font-size:11px;color:#d4b5ff;font-weight:850;letter-spacing:2px}.hero-actions{display:flex;gap:10px;margin-top:22px}.hero-actions button{padding:12px 19px;font-size:14px}.searchrow{display:flex;gap:8px;margin:22px 4vw 14px}.searchrow input{flex:1;min-width:0;background:#1a1921;border:1px solid #ffffff1a;border-radius:7px;padding:13px 15px;color:#fff}.tabs,.chips{display:flex;gap:8px;overflow:auto;padding:5px 4vw 12px;scrollbar-width:none}.tabs button,.chips button{white-space:nowrap;font-size:13px;background:#ffffff0b;border:1px solid #ffffff10}.tabs button.active,.chips button.active{background:#7c3aed;border-color:#7c3aed}.shelf{margin:26px 0 34px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:0 4vw 12px}.sectionhead h2{margin:0;font-size:20px;letter-spacing:-.3px}.rail{display:flex;gap:13px;overflow-x:auto;padding:4px 4vw 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#51405f transparent}.tile{flex:0 0 clamp(135px,15vw,190px);min-width:0;cursor:pointer;scroll-snap-align:start;position:relative;transition:transform .25s}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:7px;background:#211c28;box-shadow:0 8px 24px #0008;transition:transform .25s,box-shadow .25s}.tile:hover{transform:translateY(-5px)}.tile:hover .poster{box-shadow:0 15px 32px #000c,0 0 0 1px #b58aff66}.tile h3{font-size:13px;line-height:1.35;margin:7px 0 2px;font-weight:750}.tile .muted{font-size:11px}.rank{position:absolute;left:-5px;bottom:30px;font-size:68px;font-weight:1000;line-height:1;color:#09090d;text-shadow:2px 2px #c5b6d6,-2px -2px #c5b6d6,2px -2px #c5b6d6,-2px 2px #c5b6d6;pointer-events:none}.loading,.empty,.error{margin:15px 4vw;padding:20px;border:1px solid #ffffff18;background:#15131b;border-radius:10px;color:#c9c1d3}.overlay{position:fixed;inset:0;background:#000d;z-index:20;display:grid;place-items:center;padding:18px;backdrop-filter:blur(9px)}.dialog{width:min(980px,100%);max-height:92vh;overflow:auto;background:#14131a;border:1px solid #ffffff1b;border-radius:13px;padding:22px;box-shadow:0 25px 100px #000}.detail{display:grid;grid-template-columns:190px 1fr;gap:24px}.detail img{width:100%;border-radius:8px}.close{float:right}.profilelist{display:flex;gap:12px;flex-wrap:wrap}.profile{width:105px;text-align:center;background:transparent}.profile span{display:grid;place-items:center;width:76px;height:76px;margin:auto auto 8px;border-radius:12px;background:linear-gradient(135deg,#6732a6,#d64d9d);font-size:30px;font-weight:900}.intro{position:fixed;inset:0;background:#050408;z-index:30;display:grid;place-items:center;pointer-events:none;animation:introFade 3.5s ease forwards}.introBrand{position:relative;display:flex;align-items:center;white-space:nowrap}.introA{position:absolute;font-size:clamp(150px,43vw,360px);font-weight:1000;color:#a855f7;opacity:0;animation:logoA 1.8s ease forwards}.introName{font-size:clamp(27px,7vw,65px);font-weight:950;letter-spacing:4px;color:#e9d5ff;max-width:0;overflow:hidden;opacity:0;animation:nameReveal 1.2s ease 1.7s forwards}@keyframes logoA{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(2)}}@keyframes nameReveal{to{max-width:650px;opacity:1;padding-left:12px}}@keyframes introFade{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes heroZoom{to{transform:scale(1.08)}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}footer{text-align:center;color:#77717f;padding:30px 10px;font-size:12px}.episodebox{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.episodebox select{display:block;width:100%;max-width:320px;margin:10px 0 18px;padding:12px;background:#22202a;color:#fff;border:1px solid #ffffff20;border-radius:7px}.episodegrid{display:grid;gap:0}.episodecard{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid #ffffff17;background:transparent}.episodecard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#211c28}.episodecopy{align-self:center}.episodecopy h4{font-size:16px;margin:5px 0 7px}.episodecopy p{font-size:13px;color:#bdb7c7;line-height:1.5;margin:0 0 8px}.episodeactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.episodeactions a{color:#d9b8ff;font-size:12px}.episode-play{background:#fff!important;color:#111!important;font-weight:850}.af-player{margin:22px 0;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#0d0c12}.af-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.af-player-head h3{margin:5px 0 0;font-size:19px}.af-player-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#000}.af-player-screen iframe,.af-player-screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.af-player-empty{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:9px;background:radial-gradient(ellipse at 50% 20%,#7139ce44,transparent 65%),#08070b}.af-player-empty h4{margin:0 0 8px}.af-player-empty p{max-width:550px;color:#bbb4c5;font-size:13px}.af-player-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;color:#aaa0b7;font-size:11px}.local-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.local-tools label{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff20;border-radius:7px;background:#ffffff0b;font-size:12px;cursor:pointer}.local-tools input{max-width:180px;font-size:11px}.subnote{font-size:11px;color:#a6a0ad;margin-top:9px}.watchbox{margin-top:18px;padding:15px;background:#100d18;border:1px solid #443452;border-radius:10px}.watchlinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.watchlinks a{display:inline-block;text-decoration:none;color:#fff;background:#30243f;padding:10px 13px;border-radius:8px;font-size:13px}.substatus{padding:11px;background:#211a2c;border-radius:8px;color:#d8cce5;font-size:13px}.notice{font-size:12px;color:#aaa0b7;border-top:1px solid #ffffff18;margin-top:18px;padding-top:12px}@media(max-width:650px){header{height:60px;padding:0 14px;gap:14px}.logo{font-size:19px}.nav{gap:0;justify-content:flex-end}.nav button{font-size:11px;padding:7px 6px}.wrap{padding-bottom:45px}.hero{min-height:420px;padding:34px 20px 46px}.hero h1{font-size:43px;letter-spacing:-1.3px}.searchrow{margin:16px 14px 12px}.tabs,.chips{padding-left:14px;padding-right:14px}.sectionhead{margin-left:14px;margin-right:14px}.rail{padding-left:14px;padding-right:14px;gap:10px}.tile{flex-basis:135px}.detail{grid-template-columns:105px 1fr;gap:13px}.dialog{padding:15px}.episodecard{grid-template-columns:112px minmax(0,1fr);gap:11px;padding:13px 0}.episodecopy h4{font-size:14px}.episodecopy p{font-size:12px}.episode-play{padding:8px 10px;font-size:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
-<header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvencek</button><button id="profileBtn">Profil</button></nav></header>
+<header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">A SAJÁT ANIME VILÁGOD</div><h1>Merülj el<br>az animékben.</h1><p class="muted">Fedezd fel a következő kedvencedet.</p><button class="primary" id="discoverBtn">Felfedezés</button></div></section>
-<div class="searchrow"><input id="search" placeholder="Keress anime címet…"><button class="primary" id="searchBtn">Keresés</button></div>
+<section class="hero" id="hero"><div><div class="eyebrow">ANIMEFLIX ORIGINAL EXPERIENCE</div><h1>Az animek világa<br>egy helyen.</h1><p>Fedezd fel a következő kedvencedet.</p><div class="hero-actions"><button class="primary" id="discoverBtn">▶ Felfedezés</button><button id="heroInfoBtn">ⓘ Részletek</button></div></div></section>
+<div class="searchrow"><input id="search" placeholder="Anime keresése…"><button class="primary" id="searchBtn">Keresés</button></div>
 <div class="tabs" id="tabs"></div><div class="chips" id="genres"></div>
-<section><div class="sectionhead"><h2 id="listTitle">Népszerű animék</h2><span class="muted" id="count"></span></div><div id="status" class="loading">Animék betöltése…</div><div class="grid" id="grid"></div></section>
-</main><footer>ANIMEFLIX · Anime-adatok: AniList · A magyar felirat elérhetősége címenként változik.</footer><div id="modal"></div>
+<section><div class="sectionhead"><h2 id="listTitle">Népszerű animék</h2><span class="muted" id="count"></span></div><div id="status" class="loading">Animek betöltése…</div><div id="grid"></div></section>
+</main><footer>ANIMEFLIX · Magyar nyelvű felület · Anime-adatok: AniList</footer><div id="modal"></div>
 <script>
 const API='https://graphql.anilist.co';let items=[],mode='popular',genre='',profile=localStorage.getItem('af-profile')||'',favorites=JSON.parse(localStorage.getItem('af-favs')||'[]');
 const $=s=>document.querySelector(s),now=new Date(),year=now.getFullYear(),month=now.getMonth()+1,season=month<=3?'WINTER':month<=6?'SPRING':month<=9?'SUMMER':'FALL';
@@ -175,8 +39,26 @@ async function load(){
 }
 function render(){
  $('#status').textContent=items.length?'':'Ebben a kategóriában nem található anime.';$('#count').textContent=items.length+' cím';
- $('#grid').innerHTML=items.map(a=>'<article class="tile" data-id="'+a.id+'"><img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('');
+ if(!items.length){$('#grid').innerHTML='';return}
+ const featured=items.find(x=>x.bannerImage)||items[0],title=featured.title.english||featured.title.romaji||'Anime';
+ $('#hero').style.setProperty('--hero-image',featured.bannerImage?'url("'+featured.bannerImage+'")':'url("'+(featured.coverImage?.extraLarge||featured.coverImage?.large||'')+'")');
+ $('#hero').innerHTML='<div><div class="eyebrow">KIEMELT ANIME · '+(featured.seasonYear||'ANIMEFLIX')+'</div><h1>'+esc(title)+'</h1><p>'+esc((featured.description||'Fedezd fel ezt az animét az ANIMEFLIX kínálatában.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,230))+'</p><div class="hero-actions"><button class="primary" id="discoverBtn">▶ Adatlap és részek</button><button id="heroInfoBtn">ⓘ Részletek</button></div></div>';
+ $('#discoverBtn').onclick=()=>detail(featured.id);$('#heroInfoBtn').onclick=()=>detail(featured.id);
+ const makeRail=(list,label,ranked=false)=>'<section class="shelf"><div class="sectionhead"><h2>'+label+'</h2><span class="muted">'+list.length+' anime</span></div><div class="rail">'+list.map((a,i)=>'<article class="tile" data-id="'+a.id+'">'+(ranked?'<span class="rank">'+(i+1)+'</span>':'')+'<img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('')+'</div></section>';
+ const ranked=[...items].sort((a,b)=>(b.averageScore||0)-(a.averageScore||0));
+ const chunks=[items.slice(0,Math.ceil(items.length/2)),ranked.slice(0,Math.min(16,ranked.length)),items.slice(Math.ceil(items.length/2))].filter((x,i)=>x.length&&(!i||x.some(a=>a.id!==chunksafe[0]?.[0]?.id)));
+ $('#grid').innerHTML=makeRail(items.slice(0,Math.min(18,items.length)),mode==='favorites'?'Kedvenceid':mode==='search'?'Keresési találatok':categories.find(x=>x[0]===mode)?.[1]||'Animek',mode==='top')+(mode==='top'?'':makeRail(ranked.slice(0,Math.min(16,ranked.length)),'Legjobbra értékelt animek',true))+makeRail(items.slice(Math.ceil(items.length/2)),'Fedezd fel a kínálatot');
  document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>detail(+el.dataset.id))
+}
+function attachSubtitle(file,video){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(new Error('A feliratfájl nem olvasható.'));
+  reader.onload=()=>{try{let raw=String(reader.result||'').replace(/^\\uFEFF/,'');let vtt=raw;
+   if(file.name.toLowerCase().endsWith('.srt')){vtt='WEBVTT\\n\\n'+raw.replace(/(\\d{2}:\\d{2}:\\d{2}),(\\d{3})/g,'$1.$2').replace(/^\\d+\\s*$/gm,'');}
+   const blob=new Blob([vtt],{type:'text/vtt'}),url=URL.createObjectURL(blob);video.querySelectorAll('track[data-local-sub]').forEach(t=>{URL.revokeObjectURL(t.src);t.remove()});
+   const track=document.createElement('track');track.kind='subtitles';track.label='Magyar';track.srclang='hu';track.src=url;track.default=true;track.dataset.localSub='1';video.append(track);track.addEventListener('load',()=>{track.track.mode='showing';resolve()}, {once:true});setTimeout(()=>{try{track.track.mode='showing'}catch{}resolve()},300);
+  }catch(e){reject(e)}};reader.readAsText(file,'UTF-8');
+ });
 }
 async function detail(id){
  try{
@@ -210,13 +92,13 @@ async function detail(id){
       const episodeNo=btn.dataset.playEpisode;
       const player=$('#officialPlayer');
       player.style.display='block';
-      if(official){
-        player.innerHTML='<div class="af-player-head"><div><span class="eyebrow">ANIMEFLIX · LEJÁTSZÓ</span><h3>'+esc(official.name)+' · '+episodeNo+'. rész</h3></div><button type="button" class="af-player-close" aria-label="Lejátszó bezárása">✕</button></div><div class="af-player-screen"><iframe title="'+esc(official.name)+' – '+episodeNo+'. rész" src="https://www.youtube-nocookie.com/embed/videoseries?list='+official.playlist+'&index='+encodeURIComponent(episodeNo)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="af-player-meta"><span>Hivatalos videóforrás</span><span>'+esc(official.source)+'</span></div>';
-        player.querySelector('.af-player-close').onclick=()=>{player.style.display='none';player.innerHTML=''};
-      }else{
-        player.innerHTML='<div class="af-player-head"><div><span class="eyebrow">ANIMEFLIX · LEJÁTSZÓ</span><h3>'+esc(a.title.english||a.title.romaji||'Anime')+' · '+episodeNo+'. rész</h3></div><button type="button" class="af-player-close" aria-label="Lejátszó bezárása">✕</button></div><div class="af-player-empty"><div class="af-play-symbol">▶</div><h4>Ehhez a részhez még nincs ellenőrzött videóforrás</h4><p>Nem szeretnék hamis lejátszást mutatni. A videó akkor indul el itt, ha találunk hozzá hivatalos, Magyarországról is elérhető forrást.</p><a target="_blank" rel="noopener" href="'+justwatch+'">Megnézem, hol érhető el ↗</a></div>';
-        player.querySelector('.af-player-close').onclick=()=>{player.style.display='none';player.innerHTML=''};
-      }
+      const titleText=esc(a.title.english||a.title.romaji||'Anime');
+      player.innerHTML='<div class="af-player-head"><div><span class="eyebrow">ANIMEFLIX · SAJÁT LEJÁTSZÓ</span><h3>'+titleText+' · '+episodeNo+'. rész</h3></div><button type="button" class="af-player-close" aria-label="Lejátszó bezárása">✕</button></div>'+(official?'<div class="af-player-screen"><iframe title="'+titleText+' – '+episodeNo+'. rész" src="https://www.youtube-nocookie.com/embed/videoseries?list='+official.playlist+'&index='+encodeURIComponent(episodeNo)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="af-player-meta"><span>Hivatalos videóforrás</span><span>'+esc(official.source)+'</span></div>':'<div class="af-player-screen"><video id="localEpisodeVideo" controls playsinline preload="metadata"></video></div><div class="af-player-empty" id="localVideoPrompt"><h4>Indítsd el a saját videófájlodat</h4><p>Válassz egy nálad lévő, jogszerűen megszerzett MP4 vagy WebM epizódot. A videó közvetlenül ezen az eszközön fut, nem töltődik fel sehova.</p></div>')+'<div class="local-tools">'+(official?'':'<label>🎞 Videó kiválasztása <input id="localVideoFile" type="file" accept="video/mp4,video/webm,video/ogg"></label>')+'<label>💬 Magyar felirat (.srt / .vtt) <input id="localSubtitleFile" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"></label></div><p class="subnote">A saját SRT/VTT felirat a lejátszóban jelenik meg. A feliratfájlt csak ehhez a lejátszáshoz használja az oldal.</p>';
+      player.querySelector('.af-player-close').onclick=()=>{const v=$('#localEpisodeVideo');if(v){v.pause();if(v.dataset.objectUrl)URL.revokeObjectURL(v.dataset.objectUrl)}player.style.display='none';player.innerHTML=''};
+      const video=$('#localEpisodeVideo'),videoInput=$('#localVideoFile'),subInput=$('#localSubtitleFile');
+      if(videoInput)videoInput.onchange=()=>{const f=videoInput.files?.[0];if(!f)return;if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);const url=URL.createObjectURL(f);video.dataset.objectUrl=url;video.src=url;video.load();$('#localVideoPrompt').style.display='none';video.play().catch(()=>{})};
+      if(subInput)subInput.onchange=async()=>{const f=subInput.files?.[0];if(!f)return;try{if(!video){alert('Ehhez a hivatalos beágyazott videóhoz külső feliratfájl nem csatolható.');return}await attachSubtitle(f,video);alert('A magyar felirat betöltve. A videó vezérlőjén kapcsold be a Feliratok opciót, ha nem jelenik meg automatikusan.')}catch(e){alert(e.message)}};
+
       player.scrollIntoView({behavior:'smooth',block:'center'});
     });
     status.textContent='';status.className='muted';currentPage=page;
