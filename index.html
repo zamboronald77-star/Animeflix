@@ -46,15 +46,14 @@ function render(){
  $('#discoverBtn').onclick=()=>detail(featured.id);$('#heroInfoBtn').onclick=()=>detail(featured.id);
  const makeRail=(list,label,ranked=false)=>'<section class="shelf"><div class="sectionhead"><h2>'+label+'</h2><span class="muted">'+list.length+' anime</span></div><div class="rail">'+list.map((a,i)=>'<article class="tile" data-id="'+a.id+'">'+(ranked?'<span class="rank">'+(i+1)+'</span>':'')+'<img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('')+'</div></section>';
  const ranked=[...items].sort((a,b)=>(b.averageScore||0)-(a.averageScore||0));
- const chunks=[items.slice(0,Math.ceil(items.length/2)),ranked.slice(0,Math.min(16,ranked.length)),items.slice(Math.ceil(items.length/2))].filter((x,i)=>x.length&&(!i||x.some(a=>a.id!==chunksafe[0]?.[0]?.id)));
  $('#grid').innerHTML=makeRail(items.slice(0,Math.min(18,items.length)),mode==='favorites'?'Kedvenceid':mode==='search'?'Keresési találatok':categories.find(x=>x[0]===mode)?.[1]||'Animek',mode==='top')+(mode==='top'?'':makeRail(ranked.slice(0,Math.min(16,ranked.length)),'Legjobbra értékelt animek',true))+makeRail(items.slice(Math.ceil(items.length/2)),'Fedezd fel a kínálatot');
  document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>detail(+el.dataset.id))
 }
 function attachSubtitle(file,video){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();reader.onerror=()=>reject(new Error('A feliratfájl nem olvasható.'));
-  reader.onload=()=>{try{let raw=String(reader.result||'').replace(/^\\uFEFF/,'');let vtt=raw;
-   if(file.name.toLowerCase().endsWith('.srt')){vtt='WEBVTT\\n\\n'+raw.replace(/(\\d{2}:\\d{2}:\\d{2}),(\\d{3})/g,'$1.$2').replace(/^\\d+\\s*$/gm,'');}
+  reader.onload=()=>{try{let raw=String(reader.result||'').replace(/^\uFEFF/,'');let vtt=raw;
+   if(file.name.toLowerCase().endsWith('.srt')){vtt='WEBVTT\n\n'+raw.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2').replace(/^\d+\\s*$/gm,'');}
    const blob=new Blob([vtt],{type:'text/vtt'}),url=URL.createObjectURL(blob);video.querySelectorAll('track[data-local-sub]').forEach(t=>{URL.revokeObjectURL(t.src);t.remove()});
    const track=document.createElement('track');track.kind='subtitles';track.label='Magyar';track.srclang='hu';track.src=url;track.default=true;track.dataset.localSub='1';video.append(track);track.addEventListener('load',()=>{track.track.mode='showing';resolve()}, {once:true});setTimeout(()=>{try{track.track.mode='showing'}catch{}resolve()},300);
   }catch(e){reject(e)}};reader.readAsText(file,'UTF-8');
