@@ -80,6 +80,59 @@ button.purple,#favToggle{background:#e50914;color:#fff}
 .dialog>.close:hover{background:#e50914}
 @media(max-width:650px){.detail{background:linear-gradient(0deg,#090a0c 0%,#090a0cdd 34%,#090a0c55 100%)}}
 
+
+/* Clear, editorial anime detail layout */
+.detail{min-height:clamp(360px,52vh,520px);padding:clamp(26px,5vw,58px);align-items:flex-end}
+.detail>img{object-position:center 22%;filter:saturate(.78) brightness(.78)}
+.detail:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090a0c 0%,#090a0c44 52%,transparent 100%);pointer-events:none}
+.detail>div{max-width:590px;width:100%;padding-top:95px}
+.detail .eyebrow{font-size:11px;letter-spacing:1.8px;margin-bottom:8px}
+.detail h2{max-width:600px;font-size:clamp(32px,5vw,56px);line-height:1.06;letter-spacing:-1.2px;margin:8px 0 12px}
+.detail p{margin:8px 0;font-size:13px;line-height:1.6;text-shadow:0 1px 8px #000}
+.detail p:nth-of-type(1){font-size:12px;color:#f0f0f0;letter-spacing:.25px}
+.detail p:nth-of-type(2){max-width:560px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:#d0d1d4}
+.detail p:nth-of-type(3){color:#aeb0b5;font-size:11px;letter-spacing:.3px}
+#favToggle{margin-top:12px;padding:11px 17px;border-radius:6px}
+.detail>div>p:has(a){margin-top:14px}
+.detail>div>p:has(a) button{background:#292c30;border:1px solid #ffffff24}
+.episodebox{padding:30px clamp(18px,5vw,58px) 42px;background:#0d0f12}
+.episodebox h3{margin:0 0 15px;font-size:25px;letter-spacing:-.4px}
+.episodebox label{display:block;margin-bottom:7px;font-size:12px;color:#aeb0b5}
+.episodebox select{margin:0 0 14px;min-height:44px;background:#191c20;border:1px solid #ffffff25;border-radius:6px}
+.episodecard{grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:18px;padding:17px 10px}
+.episodecopy h4{margin:3px 0 6px;font-size:16px}
+.episodecopy p{margin:0;color:#aeb0b5;font-size:12px;line-height:1.55}
+.episodeactions{margin-top:10px}
+.episode-play{padding:9px 15px;border-radius:5px}
+.watchbox{margin:0 clamp(18px,5vw,58px) 22px;padding:20px 0;background:transparent;border:0;border-top:1px solid #ffffff18;border-radius:0}
+.watchbox h3{margin:0 0 7px;font-size:18px}
+.watchbox p{font-size:12px;line-height:1.55;color:#aeb0b5}
+.watchlinks{margin:10px 0 15px}
+.watchlinks a{padding:9px 12px;border-radius:5px;font-size:12px}
+.substatus{padding:12px 14px;border:1px solid #ffffff16;background:#15181c;border-radius:6px;font-size:12px;line-height:1.55}
+.notice{margin:0 clamp(18px,5vw,58px) 30px;padding:14px 0;border-top:1px solid #ffffff18;font-size:11px;line-height:1.5;color:#858990}
+.dialog>.close{margin:12px 14px -54px 0;width:38px;height:38px;background:#111419e8;border-color:#ffffff30}
+@media(max-width:650px){
+ .detail{min-height:470px;padding:22px 18px 27px;align-items:flex-end}
+ .detail>img{object-position:center 18%}
+ .detail>div{padding-top:125px;max-width:100%}
+ .detail h2{font-size:35px;line-height:1.06;margin:7px 0 10px}
+ .detail p{font-size:12px;line-height:1.55}
+ .detail p:nth-of-type(2){-webkit-line-clamp:4}
+ .episodebox{padding:25px 14px 32px}
+ .episodebox h3{font-size:22px}
+ .episodebox select{width:100%;max-width:none}
+ .episodecard{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:13px 4px}
+ .episodecopy h4{font-size:14px}
+ .episodecopy p{font-size:11px;line-height:1.5}
+ .episodeactions{gap:7px}
+ .episode-play{padding:8px 11px;font-size:11px}
+ .watchbox{margin:0 14px 20px;padding-top:18px}
+ .watchlinks{gap:6px}
+ .watchlinks a{font-size:11px;padding:9px 10px}
+ .notice{margin:0 14px 24px}
+}
+
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
@@ -202,13 +255,13 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const observer=new MutationObserver(()=>{
   const d=document.querySelector('#modal .detail');
-  if(!d||d.querySelector('.watchbox'))return;
+  if(!d||d.dataset.watchboxAdded==='1')return;d.dataset.watchboxAdded='1';
   const title=d.querySelector('h2')?.textContent||'anime';
   const query=encodeURIComponent(title);
   const box=document.createElement('section');
   box.className='watchbox';
   box.innerHTML='<h3>Hol nézhető meg?</h3><p class="muted">Ezeken a hivatalos keresőoldalakon ellenőrizheted, hogy az anime elérhető-e Magyarországon.</p><div class="watchlinks"><a class="primarylink" target="_blank" rel="noopener" href="https://www.justwatch.com/hu/kereses?q='+query+'">Megnézem, hol érhető el</a><a target="_blank" rel="noopener" href="https://www.crunchyroll.com/search?q='+query+'">Crunchyroll</a><a target="_blank" rel="noopener" href="https://www.netflix.com/search?q='+query+'">Netflix</a></div><h3>Magyar felirat</h3><div class="substatus">A magyar felirat elérhetőségét a kiválasztott szolgáltató lejátszójában ellenőrizd. Az ANIMEFLIX egyelőre nem készít automatikus mesterséges intelligenciás feliratot. Ehhez külön háttérszolgáltatás és jogszerűen hozzáférhető videó vagy felirat szükséges.</div><p class="muted">A külső szolgáltatások és a magyar felirat elérhetősége címenként, országonként eltérhet.</p>';
-  d.append(box);
+  d.parentElement.insertBefore(box,d.nextSibling);
  });
  observer.observe(document.querySelector('#modal'),{childList:true,subtree:true});
 })();
