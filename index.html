@@ -307,6 +307,12 @@ footer{border-top:1px solid #ffffff10;margin-top:35px;color:#777b83}
 .trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .trailer-unavailable{padding:18px 22px;background:#111318;color:#aeb0b8;font-size:12px;border-bottom:1px solid #ffffff12}
 @media(max-width:650px){.trailer-preview{padding:12px 12px 15px}.trailer-frame{border-radius:5px}}
+
+/* TV / távirányító mód */
+body.tv-mode{font-size:20px}body.tv-mode header{height:88px;padding:0 4.5vw;gap:42px}body.tv-mode .logo{font-size:32px}body.tv-mode .nav{gap:16px}body.tv-mode .nav button,body.tv-mode button{font-size:19px;padding:14px 20px;min-height:54px}body.tv-mode .hero{min-height:66vh;padding:6vh 6vw}body.tv-mode .hero h1{font-size:clamp(54px,6vw,92px)}body.tv-mode .hero p{font-size:22px;max-width:760px}body.tv-mode .sectionhead h2{font-size:30px}body.tv-mode .tile{flex-basis:clamp(210px,17vw,310px)}body.tv-mode .tile h3{font-size:19px}body.tv-mode .rail{gap:22px;padding:12px 5vw 26px}body.tv-mode .tabs button,body.tv-mode .chips button{font-size:18px;padding:13px 20px}body.tv-mode .searchrow input{font-size:20px;padding:17px 20px}body.tv-mode .episodecard{padding:18px;gap:20px}body.tv-mode .episodecard h4{font-size:22px}body.tv-mode .episodecard p{font-size:17px}body.tv-mode .dialog{max-width:1100px;font-size:19px}body.tv-mode .af-player-screen{max-height:72vh}body.tv-mode :focus-visible{outline:4px solid #fff;outline-offset:5px;box-shadow:0 0 0 8px #8b5cf688,0 0 34px #a855f6aa;transform:scale(1.035);z-index:5}body.tv-mode .tile:focus-visible{transform:scale(1.06) translateY(-4px)}
+#tvControls{display:flex;align-items:center;gap:8px;margin-left:auto}#tvControls button{white-space:nowrap;background:#211a2b;border:1px solid #ffffff24}#tvControls button[aria-pressed="true"]{background:#7139ce;border-color:#a78bfa}#tvRemoteHint{display:none;position:fixed;z-index:30;right:22px;bottom:18px;padding:12px 18px;border:1px solid #ffffff35;border-radius:12px;background:#100d18ed;color:#eee;font-size:14px;box-shadow:0 8px 30px #0009;pointer-events:none}body.tv-mode #tvRemoteHint{display:block}
+@media(min-width:1500px){body.tv-mode .wrap{max-width:1900px}body.tv-mode .hero{min-height:720px}}
+@media(prefers-reduced-motion:reduce){body.tv-mode *,body.tv-mode *:before,body.tv-mode *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
@@ -360,7 +366,7 @@ function render(){
  $('#hero').style.setProperty('--hero-image',featured.bannerImage?'url("'+featured.bannerImage+'")':'url("'+(featured.coverImage?.extraLarge||featured.coverImage?.large||'')+'")');
  $('#hero').innerHTML='<div><div class="eyebrow">KIEMELT ANIME · '+(featured.seasonYear||'ANIMEFLIX')+'</div><h1>'+esc(title)+'</h1><p>'+esc((featured.description||'Fedezd fel ezt az animét az ANIMEFLIX kínálatában.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').slice(0,230))+'</p><div class="hero-actions"><button class="primary" id="discoverBtn">▶ Adatlap és részek</button><button id="heroInfoBtn">ⓘ Részletek</button></div></div>';
  $('#discoverBtn').onclick=()=>featured._kitsu?window.open('https://kitsu.io/anime/'+encodeURIComponent(featured.slug),'_blank','noopener'):detail(featured.id);$('#heroInfoBtn').onclick=()=>featured._kitsu?window.open('https://kitsu.io/anime/'+encodeURIComponent(featured.slug),'_blank','noopener'):detail(featured.id);
- const makeRail=(list,label,ranked=false)=>'<section class="shelf"><div class="sectionhead"><h2>'+label+'</h2><span class="muted">'+list.length+' anime</span></div><div class="rail">'+list.map((a,i)=>'<article class="tile" data-id="'+a.id+'">'+(ranked?'<span class="rank">'+(i+1)+'</span>':'')+'<img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('')+'</div></section>';
+ const makeRail=(list,label,ranked=false)=>'<section class="shelf"><div class="sectionhead"><h2>'+label+'</h2><span class="muted">'+list.length+' anime</span></div><div class="rail">'+list.map((a,i)=>'<article class="tile" tabindex="0" role="button" aria-label="Anime adatlap megnyitása" data-id="'+a.id+'">'+(ranked?'<span class="rank">'+(i+1)+'</span>':'')+'<img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('')+'</div></section>';
  const ranked=[...items].sort((a,b)=>(b.averageScore||0)-(a.averageScore||0));
  const primary=items.slice(0,Math.min(18,items.length)),shown=new Set(primary.map(x=>x.id)),secondary=ranked.filter(x=>!shown.has(x.id)).slice(0,12);$('#grid').innerHTML=makeRail(primary,mode==='favorites'?'Kedvenceid':mode==='search'?'Keresési találatok':categories.find(x=>x[0]===mode)?.[1]||'Animek',mode==='top')+(secondary.length?makeRail(secondary,'További magasra értékelt animek',true):'');
  $('#count').textContent=items.length+' cím'+(catalogHasMore?' · további találatok elérhetők':'');
@@ -491,6 +497,37 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
   d.parentElement.insertBefore(box,d.nextSibling);
  });
  observer.observe(document.querySelector('#modal'),{childList:true,subtree:true});
+})();
+</script>
+
+<script>
+/* ANIMEFLIX TV controls: remote arrows, OK, back and fullscreen */
+(()=>{
+ const nav=document.querySelector('header .nav');if(!nav)return;
+ const controls=document.createElement('div');controls.id='tvControls';
+ controls.innerHTML='<button type="button" id="tvModeBtn" aria-pressed="false">TV mód</button><button type="button" id="tvFullBtn" title="Teljes képernyő">⛶ Teljes képernyő</button>';
+ nav.after(controls);
+ const hint=document.createElement('div');hint.id='tvRemoteHint';hint.textContent='Távirányító: nyilak · OK: kiválasztás · Vissza: bezárás';document.body.append(hint);
+ const modeBtn=document.getElementById('tvModeBtn');
+ const setMode=on=>{document.body.classList.toggle('tv-mode',on);modeBtn.setAttribute('aria-pressed',String(on));modeBtn.textContent=on?'TV mód: BE':'TV mód';try{localStorage.setItem('af-tv-mode',on?'1':'0')}catch(e){}};
+ try{setMode(localStorage.getItem('af-tv-mode')==='1')}catch(e){}
+ modeBtn.addEventListener('click',()=>setMode(!document.body.classList.contains('tv-mode')));
+ document.getElementById('tvFullBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){hint.textContent='A teljes képernyőt a TV böngészője nem engedélyezte.';setTimeout(()=>hint.textContent='Távirányító: nyilak · OK: kiválasztás · Vissza: bezárás',3000)}});
+ const visible=el=>{if(!el||el.disabled||el.getAttribute('aria-hidden')==='true')return false;const r=el.getBoundingClientRect(),st=getComputedStyle(el);return r.width>0&&r.height>0&&st.visibility!=='hidden'&&st.display!=='none'};
+ const getItems=()=>[...document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]')].filter(visible);
+ const isTyping=el=>el&&(/INPUT|TEXTAREA|SELECT/.test(el.tagName)||el.isContentEditable);
+ const move=(key)=>{const all=getItems();if(!all.length)return;const active=document.activeElement;if(!all.includes(active)){(all.find(x=>x.classList.contains('tile'))||all[0]).focus();return}const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bestScore=Infinity;
+  for(const el of all){if(el===active)continue;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;let primary,cross;if(key==='ArrowRight'){if(dx<8)continue;primary=dx;cross=Math.abs(dy)}else if(key==='ArrowLeft'){if(dx>-8)continue;primary=-dx;cross=Math.abs(dy)}else if(key==='ArrowDown'){if(dy<8)continue;primary=dy;cross=Math.abs(dx)}else{if(dy>-8)continue;primary=-dy;cross=Math.abs(dx)}const score=primary+cross*2.35+(cross>primary?cross:0);if(score<bestScore){bestScore=score;best=el}}
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'})}else if(active.classList.contains('tile')){const rail=active.closest('.rail');if(rail&&(key==='ArrowLeft'||key==='ArrowRight'))rail.scrollBy({left:key==='ArrowRight'?Math.max(260,rail.clientWidth*.72):-Math.max(260,rail.clientWidth*.72),behavior:'smooth'})}
+ };
+ document.addEventListener('keydown',e=>{
+  const active=document.activeElement;
+  if(e.key==='Escape'||e.key==='Backspace'||e.key==='BrowserBack'){const modal=document.querySelector('#modal .overlay');const close=document.querySelector('#modal .close');const playerClose=document.querySelector('#officialPlayer .af-player-close');if(close){e.preventDefault();close.click();return}if(playerClose){e.preventDefault();playerClose.click();return}if(modal){e.preventDefault();modal.remove();return}}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)&&!isTyping(active)){e.preventDefault();move(e.key);return}
+  if((e.key==='Enter'||e.key===' ')&&active?.classList.contains('tile')){e.preventDefault();active.click()}
+ });
+ document.addEventListener('click',e=>{const tile=e.target.closest?.('.tile');if(tile)tile.focus({preventScroll:true})});
+ const observer=new MutationObserver(()=>{document.querySelectorAll('.tile:not([tabindex])').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Anime adatlap megnyitása')})});observer.observe(document.getElementById('grid'),{childList:true,subtree:true});
 })();
 </script>
 </body></html>
