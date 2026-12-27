@@ -238,14 +238,18 @@ async function translateHu(value){
  const plain=String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
  if(!plain)return '';
  if(/[áéíóöőúüű]/i.test(plain))return plain;
+ const chunks=[];for(let i=0;i<plain.length;i+=430)chunks.push(plain.slice(i,i+430));
  try{
-  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(plain.slice(0,450))+'&langpair=en|hu';
-  const res=await fetch(url,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(9000)});
-  if(!res.ok)throw new Error('translation unavailable');
-  const data=await res.json(),translated=data.responseData?.translatedText;
-  if(data.responseStatus===200&&translated&&translated.toLowerCase()!==plain.toLowerCase())return translated.replace(/&quot;/g,'"').replace(/&#39;/g,"'");
- }catch(e){}
- return plain;
+  const translated=await Promise.all(chunks.map(async chunk=>{
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en|hu';
+   const res=await fetch(url,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(9000)});
+   if(!res.ok)throw new Error('translation unavailable');
+   const data=await res.json(),out=data.responseData?.translatedText;
+   if(data.responseStatus!==200||!out)throw new Error('translation unavailable');
+   return out.replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  }));
+  return translated.join(' ');
+ }catch(e){return plain}
 }
 async function detail(id){
  try{
