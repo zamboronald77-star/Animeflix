@@ -39,6 +39,47 @@
 @keyframes episodeEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(max-width:650px){.overlay{padding:0}.dialog{width:100%;max-height:100dvh}.dialog>.close{top:10px;margin:10px 12px -52px 0}.detail{min-height:540px;padding:26px 20px 36px}.detail h2{font-size:39px;letter-spacing:-1px}.detail p{font-size:13px}.episodebox{padding:27px 14px 36px}.episodecard{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px 6px}.episodecopy h4{font-size:14px}.episodecopy p{font-size:12px}.af-player{margin:8px 14px 28px}.watchbox{margin:0 14px 26px}.notice{margin:0 14px 28px}}
 @media(prefers-reduced-motion:reduce){.overlay,.dialog,.detail>div,.episodecard,.detail:before{animation:none!important}}
+
+/* ANIMEFLIX modern graphite / cinematic red visual system */
+:root{--bg:#090a0c;--panel:#15171a;--muted:#a5a7ad;--purple:#e50914;--pink:#ff3340;--line:#ffffff18}
+body{background:#090a0c}
+body:before{background:radial-gradient(ellipse at 82% 0%,#ffffff08,transparent 34%),linear-gradient(#090a0c,#0b0c0e)}
+.logo{color:#fff;text-shadow:none}
+.logo:after{content:"";display:inline-block;width:5px;height:20px;margin-left:3px;background:#e50914;vertical-align:-2px;border-radius:2px}
+.hero{background-color:#17191c}
+.hero:before{background:linear-gradient(90deg,#090a0cf5 0%,#090a0cce 38%,#090a0c38 72%,#090a0c55 100%),linear-gradient(0deg,#090a0c 0%,transparent 55%),var(--hero-image,linear-gradient(120deg,#24272c,#111316))}
+.eyebrow{color:#f05a62}
+.tabs button.active,.chips button.active{background:#e50914;border-color:#e50914}
+.tabs button:hover,.chips button:hover{border-color:#ffffff55}
+.primary,.episode-play{background:#f5f5f5!important;color:#111!important}
+button.purple,#favToggle{background:#e50914;color:#fff}
+.tile:hover .poster{box-shadow:0 15px 32px #000c,0 0 0 1px #ffffff35}
+.overlay{background:#000e}
+.dialog{background:#090a0c}
+.detail{background:linear-gradient(90deg,#090a0cf5 0%,#090a0cce 42%,#090a0c40 82%,#090a0c66 100%),linear-gradient(0deg,#090a0c 0%,transparent 65%)}
+.detail:before{background:linear-gradient(115deg,transparent 35%,#ffffff0d 55%,transparent 75%)}
+#favToggle{background:#242629!important;border:1px solid #ffffff30;box-shadow:none}
+#favToggle:hover{background:#3a2023!important;box-shadow:0 10px 26px #e5091422}
+.episodebox{background:linear-gradient(180deg,#090a0c,#101114)}
+.episodebox select{background:#1b1d21;border-color:#ffffff22}
+.episodecard:hover{background:#ffffff09}
+.episode-play:hover{box-shadow:0 7px 22px #ffffff24}
+.af-player{background:#111316;border-color:#ffffff20}
+.af-player-empty{background:radial-gradient(ellipse at 50% 20%,#ffffff0c,transparent 65%),#08090b}
+.watchbox{background:#121417;border-color:#ffffff20}
+.watchlinks a{background:#25282d}
+.watchlinks a.primarylink{background:#e50914}
+.substatus{background:#1b1e22;color:#d5d7db}
+.introA{color:#e50914}
+.introName{color:#fff}
+.intro{background:#050607}
+.detail .eyebrow{color:#ff626a}
+.rank{color:#090a0c;text-shadow:2px 2px #e6e6e6,-2px -2px #e6e6e6,2px -2px #e6e6e6,-2px 2px #e6e6e6}
+.episodecard{border-bottom-color:#ffffff16}
+.episodecard img{box-shadow:0 8px 24px #0009}
+.dialog>.close:hover{background:#e50914}
+@media(max-width:650px){.detail{background:linear-gradient(0deg,#090a0c 0%,#090a0cdd 34%,#090a0c55 100%)}}
+
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvenceim</button><button id="profileBtn">Profil</button></nav></header>
@@ -103,7 +144,7 @@ async function detail(id){
   const prequels=related.filter(e=>e.relationType==='PREQUEL'&&e.node?.format==='TV'&&e.node?.idMal).map(e=>({idMal:e.node.idMal,title:titleOf(e.node)}));
   const sequels=related.filter(e=>e.relationType==='SEQUEL'&&e.node?.format==='TV'&&e.node?.idMal).map(e=>({idMal:e.node.idMal,title:titleOf(e.node)}));
   const seasonItems=[...prequels,{idMal:a.idMal,title:a.title.english||a.title.romaji||'Anime'} ,...sequels].filter((x,i,arr)=>x.idMal&&arr.findIndex(y=>y.idMal===x.idMal)===i).map((x,i)=>({...x,label:(i+1)+'. évad'}));
-  $('#modal').innerHTML='<div class="overlay"><div class="dialog"><button class="close" id="close">✕</button><div class="detail" data-anime-id="'+id+'"><img src="'+esc(a.coverImage?.large||'')+'" alt=""><div><div class="eyebrow">'+esc(formatHu[a.format]||'Anime')+' · '+(a.seasonYear||'')+'</div><h2>'+esc(a.title.english||a.title.romaji)+'</h2><p class="muted">★ '+(a.averageScore?(a.averageScore/10).toFixed(1)+'/10':'—')+' · '+(a.episodes||'?')+' epizód · '+esc(statusHu[a.status]||'')+'</p><p>'+esc(desc)+'</p><p class="muted">'+esc((a.genres||[]).join(' · '))+'</p><button class="primary" id="favToggle">'+(favorites.includes(id)?'♥ Kedvencekből törlés':'♡ Kedvencekhez adás')+'</button>'+(a.trailer?.site==='youtube'?'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(a.trailer.id)+'"><button>Előzetes megtekintése</button></a></p>':'')+'</div></div><section class="episodebox"><h3>Évadok és részek</h3><label for="seasonSelect" class="muted">Válassz évadot</label><select id="seasonSelect">'+(seasonItems.length?seasonItems.map((x,i)=>'<option value="'+i+'">'+esc(x.label+' – '+x.title)+'</option>').join(''):'<option value="">Nincs elérhető évadadat</option>')+'</select><div id="episodeStatus" class="loading">Részek betöltése…</div><div id="episodeList" class="episodegrid"></div><button id="moreEpisodes" class="primary" style="display:none;margin-top:14px">További részek</button></section><div id="officialPlayer" class="af-player" style="display:none"></div><div class="notice">A részek címe, képe és leírása a Tenrai / MyAnimeList nyilvános adatbázisából érkezik. A videólejátszás külön, engedélyezett videóforrást igényel.</div></div></div>';
+  $('#modal').innerHTML='<div class="overlay"><div class="dialog"><button class="close" id="close">✕</button><div class="detail" data-anime-id="'+id+'"><img src="'+esc(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large||'')+'" alt=""><div><div class="eyebrow">'+esc(formatHu[a.format]||'Anime')+' · '+(a.seasonYear||'')+'</div><h2>'+esc(a.title.english||a.title.romaji)+'</h2><p class="muted">★ '+(a.averageScore?(a.averageScore/10).toFixed(1)+'/10':'—')+' · '+(a.episodes||'?')+' epizód · '+esc(statusHu[a.status]||'')+'</p><p>'+esc(desc)+'</p><p class="muted">'+esc((a.genres||[]).join(' · '))+'</p><button class="primary" id="favToggle">'+(favorites.includes(id)?'♥ Kedvencekből törlés':'♡ Kedvencekhez adás')+'</button>'+(a.trailer?.site==='youtube'?'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(a.trailer.id)+'"><button>Előzetes megtekintése</button></a></p>':'')+'</div></div><section class="episodebox"><h3>Évadok és részek</h3><label for="seasonSelect" class="muted">Válassz évadot</label><select id="seasonSelect">'+(seasonItems.length?seasonItems.map((x,i)=>'<option value="'+i+'">'+esc(x.label+' – '+x.title)+'</option>').join(''):'<option value="">Nincs elérhető évadadat</option>')+'</select><div id="episodeStatus" class="loading">Részek betöltése…</div><div id="episodeList" class="episodegrid"></div><button id="moreEpisodes" class="primary" style="display:none;margin-top:14px">További részek</button></section><div id="officialPlayer" class="af-player" style="display:none"></div><div class="notice">A részek címe, képe és leírása a Tenrai / MyAnimeList nyilvános adatbázisából érkezik. A videólejátszás külön, engedélyezett videóforrást igényel.</div></div></div>';
   $('#close').onclick=()=>$('#modal').innerHTML='';$('#modal').onclick=e=>{if(e.target.classList.contains('overlay'))$('#modal').innerHTML=''};
   $('#favToggle').onclick=()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('af-favs',JSON.stringify(favorites));detail(id)};
   const seasonSelect=$('#seasonSelect');let currentPage=1,currentMalId=a.idMal||null;if(seasonItems.length){seasonSelect.value=String(Math.max(0,prequels.length));currentMalId=seasonItems[Math.max(0,prequels.length)]?.idMal||a.idMal||null}
