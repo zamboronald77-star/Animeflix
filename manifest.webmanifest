@@ -1,0 +1,15 @@
+{
+  "name": "ANIMEFLIX",
+  "short_name": "ANIMEFLIX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
