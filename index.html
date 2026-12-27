@@ -530,4 +530,44 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  const observer=new MutationObserver(()=>{document.querySelectorAll('.tile:not([tabindex])').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Anime adatlap megnyitása')})});observer.observe(document.getElementById('grid'),{childList:true,subtree:true});
 })();
 </script>
-</body></html>
+
+<style id="animeflix-tv-polish">
+/* TV / 10-foot interface */
+:focus-visible{outline:3px solid #c78cff!important;outline-offset:4px!important;box-shadow:0 0 0 5px #8d43d455,0 0 24px #a855f788!important}
+#tvControls{display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:8px 4vw}
+#tvControls button{border:1px solid #684b83;background:#21172d;color:#fff;border-radius:999px;padding:11px 18px;font:inherit;cursor:pointer}
+#tvRemoteHint{position:fixed;z-index:30;right:18px;bottom:14px;padding:9px 14px;border:1px solid #5b4470;border-radius:999px;background:#100b18eF;color:#e8d9f5;font-size:12px;pointer-events:none;opacity:.82}
+body.tv-mode{font-size:18px}
+body.tv-mode .tile{min-width:190px;transition:transform .16s ease,outline .16s ease}
+body.tv-mode .tile:focus{transform:scale(1.055);z-index:3}
+body.tv-mode button,body.tv-mode a,body.tv-mode input{min-height:44px}
+body.tv-mode .rail{scroll-behavior:smooth;scroll-padding:30px}
+body.tv-mode .modal .detail{font-size:1.08em}
+@media(min-width:1100px){
+ body.tv-mode .tile{min-width:220px}
+ body.tv-mode .hero{min-height:52vh}
+ #tvRemoteHint{font-size:14px;padding:12px 18px}
+}
+@media(max-width:700px){#tvControls{justify-content:center;flex-wrap:wrap}#tvRemoteHint{left:10px;right:10px;text-align:center;bottom:8px}}
+</style>
+<script id="animeflix-tv-compat">
+(()=> {
+ const ua=navigator.userAgent||'';
+ const looksLikeTV=/Android TV|GoogleTV|Google TV|SMART-TV|SmartTV|Tizen|Web0S|NetCast|BRAVIA|AFT[A-Z]/i.test(ua);
+ if(looksLikeTV) document.body.classList.add('tv-mode');
+ // Make every interactive poster reachable by OK/Enter on TV remotes.
+ const mark=()=>document.querySelectorAll('.tile, .genre, .tab, .profile, .close, .episodecard').forEach(el=>{
+   if(!el.hasAttribute('tabindex')) el.tabIndex=0;
+ });
+ mark();
+ new MutationObserver(mark).observe(document.body,{subtree:true,childList:true});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='GoBack'||e.key==='XF86Back'||e.keyCode=== BrowserBackCode) {
+     const close=document.querySelector('#modal .close, #officialPlayer .af-player-close');
+     if(close){e.preventDefault();close.click();}
+   }
+ },true);
+ const BrowserBackCode= e=>e===BrowserBackCode; // safe fallback placeholder
+})();
+</script>
+\n</body></html>
