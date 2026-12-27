@@ -186,12 +186,12 @@ button.purple,#favToggle{background:#e50914;color:#fff}
 <section class="hero" id="hero"><div><div class="eyebrow">ANIMEFLIX ORIGINAL EXPERIENCE</div><h1>Az animek világa<br>egy helyen.</h1><p>Fedezd fel a következő kedvencedet.</p><div class="hero-actions"><button class="primary" id="discoverBtn">▶ Felfedezés</button><button id="heroInfoBtn">ⓘ Részletek</button></div></div></section>
 <div class="searchrow"><input id="search" placeholder="Anime keresése…"><button class="primary" id="searchBtn">Keresés</button></div>
 <div class="tabs" id="tabs"></div><div class="chips" id="genres"></div>
-<section><div class="sectionhead"><h2 id="listTitle">Népszerű animék</h2><span class="muted" id="count"></span></div><div id="status" class="loading">Animek betöltése…</div><div id="grid"></div></section>
+<section><div class="sectionhead"><h2 id="listTitle">Népszerű animék</h2><span class="muted" id="count"></span></div><div id="status" class="loading">Animek betöltése…</div><div id="grid"></div><div class="catalog-more-wrap" style="text-align:center;padding:24px"><button id="catalogMore" type="button" style="display:none">További animék betöltése</button></div></section>
 </main><footer>ANIMEFLIX · Magyar nyelvű felület · Anime-adatok: AniList</footer><div id="modal"></div>
 <script>
-const API='https://graphql.anilist.co';let items=[],mode='popular',genre='',profile=localStorage.getItem('af-profile')||'',favorites=[];try{const saved=JSON.parse(localStorage.getItem('af-favs')||'[]');favorites=Array.isArray(saved)?saved.filter(Number.isInteger):[]}catch{favorites=[]}
+const API='https://graphql.anilist.co';let items=[],mode='popular',genre='',catalogPage=1,catalogHasMore=false,profile=localStorage.getItem('af-profile')||'',favorites=[];try{const saved=JSON.parse(localStorage.getItem('af-favs')||'[]');favorites=Array.isArray(saved)?saved.filter(Number.isInteger):[]}catch{favorites=[]}
 const $=s=>document.querySelector(s),now=new Date(),year=now.getFullYear(),month=now.getMonth()+1,season=month<=3?'WINTER':month<=6?'SPRING':month<=9?'SUMMER':'FALL';
-const categories=[['popular','Népszerű'],['trending','Felkapott'],['top','Legjobbra értékelt'],['season','Aktuális évad'],['movies','Filmek'],['ova','OVA / különkiadás']];
+const categories=[['popular','Népszerű'],['trending','Felkapott'],['top','Legjobbra értékelt'],['season','Aktuális évad'],['movies','Filmek'],['ova','OVA / különkiadás'],['all','Teljes katalógus']];
 const genres=[['Action','Akció'],['Adventure','Kaland'],['Comedy','Vígjáték'],['Drama','Dráma'],['Fantasy','Fantasy'],['Horror','Horror'],['Romance','Romantikus'],['Science Fiction','Sci-fi'],['Slice of Life','Mindennapi élet'],['Sports','Sport'],['Thriller','Thriller']];
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function query(gql,vars={}){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:gql,variables:vars}),signal:AbortSignal.timeout(16000)}).then(r=>{if(!r.ok)throw Error('Az anime-adatforrás átmenetileg nem válaszol ('+r.status+').');return r.json()}).then(x=>{if(x.errors)throw Error(x.errors[0]?.message||'Az adatok lekérése sikertelen.');return x.data})}
@@ -199,29 +199,30 @@ const fields='id idMal title { romaji english native } coverImage { extraLarge l
 const formatHu={TV:'Sorozat',TV_SHORT:'Rövid sorozat',MOVIE:'Film',OVA:'OVA-különkiadás',ONA:'Online anime',SPECIAL:'Különkiadás',MUSIC:'Zenei videó'};const statusHu={FINISHED:'Befejezett',RELEASING:'Megjelenés alatt',NOT_YET_RELEASED:'Hamarosan',CANCELLED:'Törölve',HIATUS:'Szünetel'};
 function showTabs(){$('#tabs').innerHTML=categories.map(([id,label])=>'<button data-mode="'+id+'" class="'+(mode===id?'active':'')+'">'+label+'</button>').join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;genre='';showTabs();showGenres();$('#listTitle').textContent=categories.find(x=>x[0]===mode)[1];load()})}
 function showGenres(){$('#genres').innerHTML='<button data-g="" class="'+(!genre?'active':'')+'">Minden műfaj</button>'+genres.map(([g,label])=>'<button data-g="'+g+'" class="'+(genre===g?'active':'')+'">'+label+'</button>').join('');$('#genres').querySelectorAll('button').forEach(b=>b.onclick=()=>{genre=b.dataset.g;showGenres();load()})}
-async function load(){
- $('#status').className='loading';$('#status').textContent='Animek betöltése…';$('#grid').innerHTML='';$('#count').textContent='';
+async function load(append=false){
+ if(!append){catalogPage=1;catalogHasMore=false;items=[]}
+ $('#status').className='loading';$('#status').textContent='Animek betöltése…';if(!append)$('#grid').innerHTML='';$('#count').textContent='';$('#catalogMore').style.display='none';
  try{
- let gql='',vars={};
- if(mode==='search'){gql='query($s:String,$g:String){Page(perPage:30){media(search:$s,type:ANIME,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={s:$('#search').value.trim(),g:genre||null};if(!vars.s){items=[];render();return}}
- else if(mode==='favorites'){if(!favorites.length){items=[];render();return}gql='query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars.ids=favorites}
- else if(mode==='season'){gql='query($y:Int,$season:MediaSeason,$g:String){Page(perPage:30){media(type:ANIME,seasonYear:$y,season:$season,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={y:year,season,g:genre||null}}
- else if(mode==='movies'||mode==='ova'){gql='query($formats:[MediaFormat],$g:String){Page(perPage:30){media(type:ANIME,format_in:$formats,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={formats:mode==='movies'?['MOVIE']:['OVA','SPECIAL'],g:genre||null}}
- else {const sort=mode==='trending'?'TRENDING_DESC':mode==='top'?'SCORE_DESC':'POPULARITY_DESC';gql='query($g:String){Page(perPage:30){media(type:ANIME,sort:'+sort+',genre:$g,isAdult:false){'+fields+'}}}';vars={g:genre||null}}
- const data=await query(gql,vars);items=data.Page.media||[];render();
+ let gql='',vars={p:catalogPage};
+ if(mode==='search'){gql='query($s:String,$g:String,$p:Int){Page(page:$p,perPage:30){pageInfo{hasNextPage}{media(search:$s,type:ANIME,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={s:$('#search').value.trim(),g:genre||null};if(!vars.s){items=[];render();return}}
+ else if(mode==='favorites'){if(!favorites.length){items=[];render();return}gql='query($ids:[Int],$p:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage}{media(id_in:$ids,type:ANIME,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars.ids=favorites}
+ else if(mode==='season'){gql='query($y:Int,$season:MediaSeason,$g:String,$p:Int){Page(page:$p,perPage:30){pageInfo{hasNextPage}{media(type:ANIME,seasonYear:$y,season:$season,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={y:year,season,g:genre||null}}
+ else if(mode==='movies'||mode==='ova'){gql='query($formats:[MediaFormat],$g:String,$p:Int){Page(page:$p,perPage:30){pageInfo{hasNextPage}{media(type:ANIME,format_in:$formats,genre:$g,sort:POPULARITY_DESC,isAdult:false){'+fields+'}}}';vars={formats:mode==='movies'?['MOVIE']:['OVA','SPECIAL'],g:genre||null}}
+ else {const sort=mode==='trending'?'TRENDING_DESC':mode==='top'?'SCORE_DESC':'POPULARITY_DESC';const per=mode==='all'?50:30;gql='query($g:String,$p:Int){Page(page:$p,perPage:'+per+'){pageInfo{hasNextPage} media(type:ANIME,sort:'+sort+',genre:$g,isAdult:false){'+fields+'}}}';vars={p:catalogPage,g:genre||null}}
+ const data=await query(gql,vars);catalogHasMore=!!data.Page.pageInfo?.hasNextPage;const fresh=data.Page.media||[];items=append?[...items,...fresh.filter(x=>!items.some(y=>y.id===x.id))]:fresh;render();$('#catalogMore').style.display=catalogHasMore?'inline-block':'none';
  }catch(e){
   try{
-   const params=new URLSearchParams({'page[limit]':'30','sort':'-userCount'});
+   const params=new URLSearchParams({'page[limit]':mode==='all'?'50':'30','page[offset]':String((catalogPage-1)*(mode==='all'?50:30)),'sort':'-userCount'});
    if(mode==='search'&&$('#search').value.trim())params.set('filter[text]',$('#search').value.trim());
    if(mode==='movies')params.set('filter[subtype]','movie');
    const response=await fetch('https://kitsu.io/api/edge/anime?'+params.toString(),{headers:{'Accept':'application/vnd.api+json'},signal:AbortSignal.timeout(14000)});
    if(!response.ok)throw Error('A tartalék anime-adatforrás sem válaszol ('+response.status+').');
    const json=await response.json();
-   items=(json.data||[]).map(x=>{const a=x.attributes||{};return {_kitsu:true,id:x.id,slug:a.slug,title:{english:a.titles?.en||a.canonicalTitle||a.titles?.en_jp||'Anime',romaji:a.canonicalTitle||a.titles?.en_jp||'Anime'},coverImage:{large:a.posterImage?.large||a.posterImage?.medium||'',extraLarge:a.posterImage?.original||a.posterImage?.large||''},bannerImage:a.coverImage?.original||a.coverImage?.large||null,description:a.synopsis||'',episodes:a.episodeCount||null,averageScore:a.averageRating?Math.round(Number(a.averageRating)):null,seasonYear:a.startDate?Number(a.startDate.slice(0,4)):null,genres:[],format:a.subtype==='movie'?'MOVIE':'TV',status:a.status||''}});
+   const freshK=(json.data||[]).map(x=>{const a=x.attributes||{};return {_kitsu:true,id:x.id,slug:a.slug,title:{english:a.titles?.en||a.canonicalTitle||a.titles?.en_jp||'Anime',romaji:a.canonicalTitle||a.titles?.en_jp||'Anime'},coverImage:{large:a.posterImage?.large||a.posterImage?.medium||'',extraLarge:a.posterImage?.original||a.posterImage?.large||''},bannerImage:a.coverImage?.original||a.coverImage?.large||null,description:a.synopsis||'',episodes:a.episodeCount||null,averageScore:a.averageRating?Math.round(Number(a.averageRating)):null,seasonYear:a.startDate?Number(a.startDate.slice(0,4)):null,genres:[],format:a.subtype==='movie'?'MOVIE':'TV',status:a.status||''}});items=append?[...items,...freshK.filter(x=>!items.some(y=>y.id===x.id))]:freshK;catalogHasMore=!!json.links?.next;
    if(!items.length)throw Error('A tartalék adatforrás nem adott vissza animéket.');
    $('#status').className='muted';$('#status').textContent='Tartalék anime-adatforrás aktív.';
-   render();
-  }catch(fallbackError){$('#status').className='error';$('#status').innerHTML='<strong>Nem sikerült betölteni az animéket.</strong><p>'+esc(fallbackError.message||e.message)+'</p><button class="primary" id="retry">Újrapróbálás</button><p class="muted">Ellenőrizd az internetkapcsolatot, majd próbáld újra.</p>';$('#retry').onclick=load}
+   render();$('#catalogMore').style.display=catalogHasMore?'inline-block':'none';
+  }catch(fallbackError){$('#status').className='error';$('#status').innerHTML='<strong>Nem sikerült betölteni az animéket.</strong><p>'+esc(fallbackError.message||e.message)+'</p><button class="primary" id="retry">Újrapróbálás</button><p class="muted">Ellenőrizd az internetkapcsolatot, majd próbáld újra.</p>';$('#retry').onclick=()=>load(false)}
  }
 }
 function render(){
@@ -234,6 +235,7 @@ function render(){
  const makeRail=(list,label,ranked=false)=>'<section class="shelf"><div class="sectionhead"><h2>'+label+'</h2><span class="muted">'+list.length+' anime</span></div><div class="rail">'+list.map((a,i)=>'<article class="tile" data-id="'+a.id+'">'+(ranked?'<span class="rank">'+(i+1)+'</span>':'')+'<img class="poster" loading="lazy" src="'+esc(a.coverImage?.large||'')+'" alt="'+esc(a.title.english||a.title.romaji)+'"><h3>'+esc(a.title.english||a.title.romaji||'Ismeretlen cím')+'</h3><div class="muted">'+(a.seasonYear||'')+' · '+(a.averageScore?'★ '+(a.averageScore/10).toFixed(1):'')+'</div></article>').join('')+'</div></section>';
  const ranked=[...items].sort((a,b)=>(b.averageScore||0)-(a.averageScore||0));
  const primary=items.slice(0,Math.min(18,items.length)),shown=new Set(primary.map(x=>x.id)),secondary=ranked.filter(x=>!shown.has(x.id)).slice(0,12);$('#grid').innerHTML=makeRail(primary,mode==='favorites'?'Kedvenceid':mode==='search'?'Keresési találatok':categories.find(x=>x[0]===mode)?.[1]||'Animek',mode==='top')+(secondary.length?makeRail(secondary,'További magasra értékelt animek',true):'');
+ $('#count').textContent=items.length+' cím'+(catalogHasMore?' · további találatok elérhetők':'');
  document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>{const a=items.find(x=>String(x.id)===el.dataset.id);if(a?._kitsu)window.open('https://kitsu.io/anime/'+encodeURIComponent(a.slug),'_blank','noopener');else detail(+el.dataset.id)})
 }
 function playerCleanup(){const p=$('#officialPlayer');if(!p)return;const v=p.querySelector('video');if(v){v.pause();if(v.dataset.objectUrl)URL.revokeObjectURL(v.dataset.objectUrl)}p.querySelectorAll('track[data-local-sub]').forEach(t=>{try{URL.revokeObjectURL(t.src)}catch{}});p.style.display='none';p.innerHTML=''}
@@ -337,6 +339,7 @@ function profiles(){let names=['Fő profil','Anime rajongó','Vendég'];$('#moda
 $('#searchBtn').onclick=()=>{if(!$('#search').value.trim()){ $('#search').focus(); $('#status').className='error'; $('#status').textContent='Írj be egy animecímet a kereséshez.'; return }mode='search';showTabs();$('#listTitle').textContent='Keresési találatok';load()};$('#search').onkeydown=e=>{if(e.key==='Enter')$('#searchBtn').click()};
 $('#favBtn').onclick=()=>{mode='favorites';showTabs();$('#listTitle').textContent='Kedvenceid';load()};
 $('#homeBtn').onclick=()=>{mode='popular';genre='';$('#search').value='';showTabs();showGenres();$('#listTitle').textContent='Népszerű animék';load()};
+$('#catalogMore').onclick=()=>{if(!catalogHasMore)return;catalogPage++;load(true)};
 $('#profileBtn').onclick=profiles;$('#discoverBtn').onclick=()=>$('#search').focus();
 showTabs();showGenres();load();if(profile)$('#profileBtn').textContent=profile;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
