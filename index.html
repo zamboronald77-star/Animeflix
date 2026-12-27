@@ -118,6 +118,9 @@ footer{animation:footerFade 1.2s ease both}
 @media(hover:none){.tile:hover .poster{transform:none}.watchlinks a:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.logo,.logo:after,.hero,.hero .eyebrow,.hero .primary:after,.loading:before,.profile span{animation:none!important}}
 
+
+/* Episode seasons and cards */
+.episodebox{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff18}.episodebox h3{margin:0 0 10px}.episodebox select{display:block;width:100%;max-width:440px;margin:8px 0 16px;padding:12px;background:#211a2c;color:#fff;border:1px solid #554166;border-radius:10px}.episodegrid{display:grid;gap:12px}.episodecard{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px;border:1px solid #ffffff14;background:#100d18;border-radius:13px;overflow:hidden}.episodecard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#251c31}.episodecopy h4{margin:4px 0 6px;font-size:15px}.episodecopy p{margin:0 0 7px;color:#c5bbd1;font-size:13px;line-height:1.45}.episodecopy .eyebrow{font-size:10px}@media(max-width:520px){.episodecard{grid-template-columns:112px 1fr;gap:10px;padding:8px}.episodecopy p{font-size:12px}.episodecopy h4{font-size:14px}}
 </style></head>
 <body><div class="intro"><div class="introBrand"><span class="introA">A</span><span class="introName">ANIMEFLIX</span></div></div>
 <header><div class="logo">ANIMEFLIX</div><nav class="nav"><button id="homeBtn">Kezdőlap</button><button id="favBtn">♡ Kedvencek</button><button id="profileBtn">Profil</button></nav></header>
@@ -134,7 +137,7 @@ const categories=[['popular','Népszerű'],['trending','Felkapott'],['top','Legj
 const genres=['Action','Adventure','Comedy','Drama','Fantasy','Horror','Romance','Science Fiction','Slice of Life','Sports','Thriller'];
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function query(gql,vars={}){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:gql,variables:vars}),signal:AbortSignal.timeout(16000)}).then(r=>{if(!r.ok)throw Error('Az anime-adatforrás átmenetileg nem válaszol ('+r.status+').');return r.json()}).then(x=>{if(x.errors)throw Error(x.errors[0]?.message||'Az adatok lekérése sikertelen.');return x.data})}
-const fields='id title { romaji english native } coverImage { extraLarge large } bannerImage description episodes averageScore seasonYear genres format status';
+const fields='id idMal title { romaji english native } coverImage { extraLarge large } bannerImage description episodes averageScore seasonYear genres format status';
 function showTabs(){$('#tabs').innerHTML=categories.map(([id,label])=>'<button data-mode="'+id+'" class="'+(mode===id?'active':'')+'">'+label+'</button>').join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;genre='';showTabs();showGenres();$('#listTitle').textContent=categories.find(x=>x[0]===mode)[1];load()})}
 function showGenres(){$('#genres').innerHTML='<button data-g="" class="'+(!genre?'active':'')+'">Minden műfaj</button>'+genres.map(g=>'<button data-g="'+g+'" class="'+(genre===g?'active':'')+'">'+g+'</button>').join('');$('#genres').querySelectorAll('button').forEach(b=>b.onclick=()=>{genre=b.dataset.g;showGenres();load()})}
 async function load(){
@@ -155,11 +158,33 @@ function render(){
  document.querySelectorAll('.tile').forEach(el=>el.onclick=()=>detail(+el.dataset.id))
 }
 async function detail(id){
- try{let d=await query('query($id:Int){Media(id:$id,type:ANIME){'+fields+' startDate{year} studios(isMain:true){nodes{name}} trailer{site id}}}',{id});let a=d.Media;
- let desc=(a.description||'Leírás nem érhető el.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim();
- $('#modal').innerHTML='<div class="overlay"><div class="dialog"><button class="close" id="close">✕</button><div class="detail" data-anime-id="'+id+'"><img src="'+esc(a.coverImage?.large||'')+'" alt=""><div><div class="eyebrow">'+esc(a.format||'ANIME')+' · '+(a.seasonYear||'')+'</div><h2>'+esc(a.title.english||a.title.romaji)+'</h2><p class="muted">★ '+(a.averageScore?(a.averageScore/10).toFixed(1)+'/10':'—')+' · '+(a.episodes||'?')+' rész · '+esc(a.status||'')+'</p><p>'+esc(desc)+'</p><p class="muted">'+esc((a.genres||[]).join(' · '))+'</p><button class="primary" id="favToggle">'+(favorites.includes(id)?'♥ Kedvencekből törlés':'♡ Kedvencekhez adás')+'</button>'+(a.trailer?.site==='youtube'?'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(a.trailer.id)+'"><button>Előzetes megtekintése</button></a></p>':'')+'<div class="notice">Epizódleírások, epizódképek, magyar feliratok és teljes részek lejátszása csak külön, jogszerű videóforrásból adható hozzá. Az AniList anime-adatokat és előzeteseket szolgáltat, teljes epizódokat nem.</div></div></div></div></div>';
- $('#close').onclick=()=>$('#modal').innerHTML='';$('#modal').onclick=e=>{if(e.target.classList.contains('overlay'))$('#modal').innerHTML=''};
- $('#favToggle').onclick=()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('af-favs',JSON.stringify(favorites));detail(id)}
+ try{
+  let d=await query('query($id:Int){Media(id:$id,type:ANIME){'+fields+' startDate{year} studios(isMain:true){nodes{name}} trailer{site id} relations{edges{relationType(version:2) node{id idMal format title{english romaji}}}}}}',{id});
+  let a=d.Media,desc=(a.description||'Leírás nem érhető el.').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim();
+  const seasonItems=[{idMal:a.idMal,title:a.title.english||a.title.romaji||'1. évad',label:'1. évad'}];
+  (a.relations?.edges||[]).filter(e=>e.relationType==='SEQUEL'&&e.node?.format==='TV'&&e.node?.idMal).forEach(e=>seasonItems.push({idMal:e.node.idMal,title:e.node.title?.english||e.node.title?.romaji||'Folytatás',label:(seasonItems.length+1)+'. évad'}));
+  $('#modal').innerHTML='<div class="overlay"><div class="dialog"><button class="close" id="close">✕</button><div class="detail" data-anime-id="'+id+'"><img src="'+esc(a.coverImage?.large||'')+'" alt=""><div><div class="eyebrow">'+esc(a.format||'ANIME')+' · '+(a.seasonYear||'')+'</div><h2>'+esc(a.title.english||a.title.romaji)+'</h2><p class="muted">★ '+(a.averageScore?(a.averageScore/10).toFixed(1)+'/10':'—')+' · '+(a.episodes||'?')+' rész · '+esc(a.status||'')+'</p><p>'+esc(desc)+'</p><p class="muted">'+esc((a.genres||[]).join(' · '))+'</p><button class="primary" id="favToggle">'+(favorites.includes(id)?'♥ Kedvencekből törlés':'♡ Kedvencekhez adás')+'</button>'+(a.trailer?.site==='youtube'?'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+encodeURIComponent(a.trailer.id)+'"><button>Előzetes megtekintése</button></a></p>':'')+'</div></div><section class="episodebox"><h3>Évadok és részek</h3><label for="seasonSelect" class="muted">Válassz évadot</label><select id="seasonSelect">'+seasonItems.map((x,i)=>'<option value="'+i+'">'+esc(x.label+' – '+x.title)+'</option>').join('')+'</select><div id="episodeStatus" class="loading">Epizódok betöltése…</div><div id="episodeList" class="episodegrid"></div><button id="moreEpisodes" class="primary" style="display:none;margin-top:14px">További részek</button></section><div class="notice">A részek címe, képe és leírása a Tenrai / MyAnimeList nyilvános adatbázisából érkezik. A videólejátszás külön, engedélyezett videóforrást igényel.</div></div></div>';
+  $('#close').onclick=()=>$('#modal').innerHTML='';$('#modal').onclick=e=>{if(e.target.classList.contains('overlay'))$('#modal').innerHTML=''};
+  $('#favToggle').onclick=()=>{favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('af-favs',JSON.stringify(favorites));detail(id)};
+  const seasonSelect=$('#seasonSelect');let currentPage=1,currentMalId=seasonItems[0].idMal;
+  async function getEpisodePage(page,append=false){
+   const status=$('#episodeStatus'),list=$('#episodeList'),more=$('#moreEpisodes');
+   if(!currentMalId){status.className='error';status.textContent='Ehhez az animéhez még nincs epizód-adatkapcsolat.';more.style.display='none';return}
+   status.className='loading';status.textContent=append?'További részek betöltése…':'Epizódok betöltése…';if(!append)list.innerHTML='';more.style.display='none';
+   try{
+    const response=await fetch('https://api.tenrai.org/v1/anime/'+currentMalId+'/episodes?page='+page,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(18000)});
+    if(!response.ok)throw new Error('Az epizód-adatforrás hibát jelzett ('+response.status+').');
+    const payload=await response.json(),episodes=payload.data||[];
+    if(!episodes.length&&!append){status.className='empty';status.textContent='Ehhez az évadhoz még nem található epizódadat.';return}
+    const fallback=a.coverImage?.large||'';
+    list.insertAdjacentHTML('beforeend',episodes.map(ep=>'<article class="episodecard"><img loading="lazy" src="'+esc(ep.images?.jpg?.image_url||fallback)+'" alt="'+esc(ep.title||(''+ep.mal_id+'. rész'))+'"><div class="episodecopy"><div class="eyebrow">'+ep.mal_id+'. RÉSZ'+(ep.duration?' · '+Math.round(ep.duration/60)+' PERC':'')+'</div><h4>'+esc(ep.title||(''+ep.mal_id+'. rész'))+'</h4><p>'+esc(ep.synopsis||'Ehhez a részhez még nincs külön leírás.')+'</p>'+(ep.aired?'<span class="muted">'+esc(ep.aired.slice(0,10))+'</span>':'')+'</div></article>').join(''));
+    status.textContent='';status.className='muted';currentPage=page;
+    if(payload.pagination?.has_next_page){more.style.display='inline-block';more.textContent='További részek'}
+   }catch(err){status.className='error';status.textContent='Az epizódlista most nem tölthető be. '+err.message}
+  }
+  seasonSelect.onchange=()=>{currentMalId=seasonItems[+seasonSelect.value]?.idMal;currentPage=1;getEpisodePage(1,false)};
+  $('#moreEpisodes').onclick=()=>getEpisodePage(currentPage+1,true);
+  getEpisodePage(1,false);
  }catch(e){alert('Az adatlap most nem tölthető be: '+e.message)}
 }
 function profiles(){let names=['Fő profil','Anime rajongó','Vendég'];$('#modal').innerHTML='<div class="overlay"><div class="dialog"><h2>Ki nézi az ANIMEFLIX-et?</h2><div class="profilelist">'+names.map((n,i)=>'<button class="profile" data-name="'+n+'"><span>'+(i===0?'A':i===1?'✦':'☺')+'</span>'+n+'</button>').join('')+'</div><p class="muted">A profil ezen az eszközön mentődik el.</p></div></div>';document.querySelectorAll('.profile').forEach(b=>b.onclick=()=>{profile=b.dataset.name;localStorage.setItem('af-profile',profile);$('#modal').innerHTML='';$('#profileBtn').textContent=profile})}
